@@ -3,6 +3,8 @@
 Five hands-on labs on a fictional, deliberately outdated product ("acme-gateway"). **General information, not legal advice**; nothing here is a conformity
 assessment. The sample has known vulnerabilities on purpose - never deploy it. Deadlines come from Regulation (EU) 2024/2847 Art. 14; see `../research.md`.
 
+**Participants: start with [`PARTICIPANTS.md`](PARTICIPANTS.md)** - prerequisites, setup, every lab step by step with expected output, timing and troubleshooting.
+
 | Lab | What you do | Needs |
 |---|---|---|
 | `ex1_sbom/` | Generate a CycloneDX SBOM with **syft**, check it against CRA Annex I Part II(1), BSI TR-03183-2 v2.1.0 and the CISA 2026 minimum elements, enrich it honestly, re-check | syft |

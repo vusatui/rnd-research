@@ -134,7 +134,7 @@ cl = ["$ python ex3_reporting/cra_clock.py vulnerability", "      --aware 2026-1
 code_panel(100, 235, 1300, cl, size=32, hl={4: ACC_L})
 s.text(100, 640, "Deadline arithmetic is the easy part.", 46, NAVY)
 s.text(100, 705, "When you became aware is the hard part.", 46, ACC)
-tag(100, 790, "workshop ex3 · deterministic · 19 offline tests", size=26)
+tag(100, 790, "workshop ex3 · deterministic · 8 unit tests", size=26)
 
 # 09 SBOM minimum
 new_frame("SBOM the legal minimum")

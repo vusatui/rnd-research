@@ -90,6 +90,8 @@ def openvex(cands: list[dict], g: dict) -> dict:
 
 def main():
     sbom = OUT / "sbom.enriched.cdx.json"
+    if not sbom.exists():
+        raise SystemExit("run ex1_sbom/run_sbom.py first")
     before = run_grype(sbom)
     cands = candidates()
     doc = openvex(cands, before)

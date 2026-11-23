@@ -20,4 +20,4 @@ d = json.load(urllib.request.urlopen(req, timeout=20))["data"]
 q = d.get("free_model_daily_requests") or {}
 print(f"free-model requests today (UTC day): used {q.get('used', '?')} / limit {q.get('limit', '?')} "
       f"-> remaining {q.get('remaining', '?')}")
-print("the full workshop uses ~80 requests (ex1: 60, ex3 --llm-attacks: 18); see README.md")
+print("this workshop needs at most 1 request (ex3_reporting/draft.py --llm); see PARTICIPANTS.md")

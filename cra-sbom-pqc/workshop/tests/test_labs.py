@@ -101,6 +101,8 @@ def test_naive_datetime_rejected():
 
 def test_utc_parse():
     assert utc("2026-11-16T12:00:00+03:00") == T0
+    with pytest.raises(ValueError):
+        utc("2026-11-16T09:00:00")          # no zone: rejected, never read as local time
 
 
 def test_advisory_guard_flags_inflation():

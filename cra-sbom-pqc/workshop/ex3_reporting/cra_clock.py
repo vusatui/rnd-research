@@ -73,7 +73,12 @@ def _fmt(td: timedelta) -> str:
 
 
 def utc(s: str) -> datetime:
-    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+    """Parse an ISO 8601 time WITH a zone (Z or +hh:mm). A time without a zone is rejected: guessing the machine's local
+    zone would silently shift every deadline."""
+    d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    if d.tzinfo is None:
+        raise ValueError(f"time without a zone: {s!r}; use e.g. 2026-11-16T09:00:00Z or 2026-11-16T12:00:00+03:00")
+    return d.astimezone(timezone.utc)
 
 
 if __name__ == "__main__":
@@ -84,10 +89,13 @@ if __name__ == "__main__":
     ap.add_argument("--corrective"); ap.add_argument("--notified-72h"); ap.add_argument("--now")
     ap.add_argument("--sent-early-warning"); ap.add_argument("--sent-notification")
     a = ap.parse_args()
-    c = Case(a.kind, utc(a.aware), utc(a.corrective) if a.corrective else None, utc(a.notified_72h) if a.notified_72h else None)
-    if a.sent_early_warning: c.sent["early_warning"] = utc(a.sent_early_warning)
-    if a.sent_notification: c.sent["notification"] = utc(a.sent_notification)
-    now = utc(a.now) if a.now else datetime.now(timezone.utc)
+    try:
+        c = Case(a.kind, utc(a.aware), utc(a.corrective) if a.corrective else None, utc(a.notified_72h) if a.notified_72h else None)
+        if a.sent_early_warning: c.sent["early_warning"] = utc(a.sent_early_warning)
+        if a.sent_notification: c.sent["notification"] = utc(a.sent_notification)
+        now = utc(a.now) if a.now else datetime.now(timezone.utc)
+    except ValueError as e:
+        ap.error(str(e))
     print(f"now: {now.isoformat()}")
     for r in c.status(now):
         print(f"  {r['step']:<14} due {r['due_utc'] or '-':<27} {r['state']:<12} {r['time_left'] or ''}")
