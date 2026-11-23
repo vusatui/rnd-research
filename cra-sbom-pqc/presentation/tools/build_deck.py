@@ -129,10 +129,11 @@ tag(100, 790, "Art. 14(7), Art. 16, ENISA SRP page", size=26, color=SLATE)
 new_frame("A drill")
 title("Rehearse it")
 cl = ["$ python ex3_reporting/cra_clock.py vulnerability", "      --aware 2026-11-16T09:00:00Z", "      --now   2026-11-17T10:00:00Z",
+      "      --corrective 2026-11-18T15:00:00Z",
       "early_warning  due 11-17 09:00Z  OVERDUE", "notification   due 11-19 09:00Z  open", "final_report   due 12-02 15:00Z  open"]
-code_panel(100, 235, 1300, cl, size=32, hl={3: ACC_L})
-s.text(100, 600, "Deadline arithmetic is the easy part.", 46, NAVY)
-s.text(100, 665, "When you became aware is the hard part.", 46, ACC)
+code_panel(100, 235, 1300, cl, size=32, hl={4: ACC_L})
+s.text(100, 640, "Deadline arithmetic is the easy part.", 46, NAVY)
+s.text(100, 705, "When you became aware is the hard part.", 46, ACC)
 tag(100, 790, "workshop ex3 · deterministic · 19 offline tests", size=26)
 
 # 09 SBOM minimum

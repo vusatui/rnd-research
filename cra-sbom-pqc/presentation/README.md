@@ -8,7 +8,7 @@ Serious, sober deck in the same format as [`ai-act-art50-transparency/presentati
 |---|---|
 | Deck (Excalidraw, 25 frames) | [`presentation.excalidraw`](presentation.excalidraw) |
 | PDF / PNG / SVG per slide / overview | [`presentation.pdf`](presentation.pdf), [`export/`](export/), [`contact-sheet.png`](contact-sheet.png) |
-| Read-aloud script (full sentences, about 130 words per minute, 35 min) with slide times, a few italic stage directions and 10 spoken Q&As at the end | [`speaker-notes.md`](speaker-notes.md) (same text as [`../talk-script.md`](../talk-script.md)) |
+| Read-aloud script (full sentences, about 135 words per minute, 35 min) with slide times, a few italic stage directions and 10 spoken Q&As at the end | [`speaker-notes.md`](speaker-notes.md) (same text as [`../talk-script.md`](../talk-script.md)) |
 | QR code of this topic folder (slide 24) | [`qr.png`](qr.png) |
 | Demo material (recorded runs, shortened) | [`../workshop/`](../workshop/README.md): committed outputs in `results/`; every command on slides 3, 8 and 17 runs offline apart from the scanners' databases |
 | Generator and export tooling | [`tools/`](tools/) (reuses [`../../system-one-models/presentation/tools/`](../../system-one-models/presentation/tools/README.md) for the Excalidraw bundle and `node_modules`) |
