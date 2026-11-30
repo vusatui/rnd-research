@@ -1,0 +1,260 @@
+{
+ "date": "2026-11-30",
+ "stores": [
+  {
+   "name": "moto (AWS S3 emulator)",
+   "role": "source"
+  },
+  {
+   "name": "seaweedfs",
+   "role": "target"
+  },
+  {
+   "name": "garage",
+   "role": "target"
+  }
+ ],
+ "probe": {
+  "moto (AWS S3 emulator)": {
+   "put/get + user metadata": [
+    "ok",
+    "metadata + content type round-trip"
+   ],
+   "multipart upload": [
+    "ok",
+    "2 x 5 MiB parts"
+   ],
+   "list v2 pagination": [
+    "ok",
+    "ListObjectsV2, 3 pages"
+   ],
+   "presigned GET": [
+    "ok",
+    "SigV4 query auth"
+   ],
+   "server-side copy": [
+    "ok",
+    "CopyObject keeps metadata"
+   ],
+   "object tagging": [
+    "ok",
+    "object tags"
+   ],
+   "bucket versioning": [
+    "ok",
+    "2 versions kept"
+   ],
+   "object lock (WORM)": [
+    "ok",
+    "delete refused: AccessDenied (HTTP 403)"
+   ],
+   "lifecycle rules": [
+    "ok",
+    "expiration rule round-trip (archive tiers not tested)"
+   ],
+   "bucket policy": [
+    "ok",
+    "policy stored (enforcement not tested)"
+   ],
+   "CORS": [
+    "ok",
+    "CORS rule round-trip"
+   ],
+   "conditional write (If-None-Match)": [
+    "ok",
+    "second write refused: PreconditionFailed (HTTP 412)"
+   ],
+   "SHA-256 checksum": [
+    "ok",
+    "x-amz-checksum-sha256 stored and returned"
+   ],
+   "SSE-S3 encryption flag": [
+    "ok",
+    "SSE-S3 reported"
+   ]
+  },
+  "seaweedfs": {
+   "put/get + user metadata": [
+    "ok",
+    "metadata + content type round-trip"
+   ],
+   "multipart upload": [
+    "ok",
+    "2 x 5 MiB parts"
+   ],
+   "list v2 pagination": [
+    "ok",
+    "ListObjectsV2, 3 pages"
+   ],
+   "presigned GET": [
+    "ok",
+    "SigV4 query auth"
+   ],
+   "server-side copy": [
+    "ok",
+    "CopyObject keeps metadata"
+   ],
+   "object tagging": [
+    "ok",
+    "object tags"
+   ],
+   "bucket versioning": [
+    "ok",
+    "2 versions kept"
+   ],
+   "object lock (WORM)": [
+    "ok",
+    "delete refused: AccessDenied (HTTP 403)"
+   ],
+   "lifecycle rules": [
+    "ok",
+    "expiration rule round-trip (archive tiers not tested)"
+   ],
+   "bucket policy": [
+    "ok",
+    "policy stored (enforcement not tested)"
+   ],
+   "CORS": [
+    "ok",
+    "CORS rule round-trip"
+   ],
+   "conditional write (If-None-Match)": [
+    "ok",
+    "second write refused: PreconditionFailed (HTTP 412)"
+   ],
+   "SHA-256 checksum": [
+    "ok",
+    "x-amz-checksum-sha256 stored and returned"
+   ],
+   "SSE-S3 encryption flag": [
+    "missing",
+    "InternalError (HTTP 500)"
+   ]
+  },
+  "garage": {
+   "put/get + user metadata": [
+    "ok",
+    "metadata + content type round-trip"
+   ],
+   "multipart upload": [
+    "ok",
+    "2 x 5 MiB parts"
+   ],
+   "list v2 pagination": [
+    "ok",
+    "ListObjectsV2, 3 pages"
+   ],
+   "presigned GET": [
+    "ok",
+    "SigV4 query auth"
+   ],
+   "server-side copy": [
+    "ok",
+    "CopyObject keeps metadata"
+   ],
+   "object tagging": [
+    "missing",
+    "NotImplemented (HTTP 501)"
+   ],
+   "bucket versioning": [
+    "missing",
+    "NotImplemented (HTTP 501)"
+   ],
+   "object lock (WORM)": [
+    "partial",
+    "retention accepted but the locked version could be deleted"
+   ],
+   "lifecycle rules": [
+    "ok",
+    "expiration rule round-trip (archive tiers not tested)"
+   ],
+   "bucket policy": [
+    "missing",
+    "NotImplemented (HTTP 501)"
+   ],
+   "CORS": [
+    "ok",
+    "CORS rule round-trip"
+   ],
+   "conditional write (If-None-Match)": [
+    "partial",
+    "If-None-Match ignored: second write overwrote the object"
+   ],
+   "SHA-256 checksum": [
+    "ok",
+    "x-amz-checksum-sha256 stored and returned"
+   ],
+   "SSE-S3 encryption flag": [
+    "partial",
+    "accepted, not reported back"
+   ]
+  }
+ },
+ "seed": {
+  "objects": 300,
+  "bytes": 95617024,
+  "old_versions": 30
+ },
+ "migration": {
+  "seaweedfs": {
+   "objects": 300,
+   "bytes": 86078978,
+   "tags_copied": 300,
+   "tag_errors": 0,
+   "errors": [],
+   "copy_seconds": 1.52,
+   "verify_seconds": 0.37,
+   "mismatch": {
+    "sha256": 0,
+    "metadata": 0,
+    "content-type": 0
+   },
+   "verified_ok": 300,
+   "MBps_copy_localhost": 54.0,
+   "left_behind_old_versions": 30
+  },
+  "garage": {
+   "objects": 300,
+   "bytes": 86078978,
+   "tags_copied": 0,
+   "tag_errors": 300,
+   "errors": [],
+   "copy_seconds": 1.56,
+   "verify_seconds": 0.46,
+   "mismatch": {
+    "sha256": 0,
+    "metadata": 0,
+    "content-type": 0
+   },
+   "verified_ok": 300,
+   "MBps_copy_localhost": 52.6,
+   "left_behind_old_versions": 30
+  }
+ },
+ "cutover": {
+  "seaweedfs": {
+   "code_changes": 0,
+   "env_vars_changed": [
+    "AWS_ACCESS_KEY_ID",
+    "AWS_DEFAULT_REGION",
+    "AWS_SECRET_ACCESS_KEY",
+    "PHOTO_BUCKET",
+    "S3_ENDPOINT"
+   ],
+   "written_key": "photos/P-CUTOVER.jpg",
+   "read_back_ok": true
+  },
+  "garage": {
+   "code_changes": 0,
+   "env_vars_changed": [
+    "AWS_ACCESS_KEY_ID",
+    "AWS_DEFAULT_REGION",
+    "AWS_SECRET_ACCESS_KEY",
+    "PHOTO_BUCKET",
+    "S3_ENDPOINT"
+   ],
+   "written_key": "photos/P-CUTOVER.jpg",
+   "read_back_ok": true
+  }
+ }
+}

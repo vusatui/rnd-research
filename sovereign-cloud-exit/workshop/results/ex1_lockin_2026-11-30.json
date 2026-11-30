@@ -1,0 +1,531 @@
+{
+ "summary": {
+  "resources": 31,
+  "tiers": {
+   "T0": 5,
+   "T1": 6,
+   "T2": 11,
+   "T3": 9
+  },
+  "sdk_clients": 9,
+  "sdk_tiers": {
+   "T1": 1,
+   "T2": 6,
+   "T3": 2
+  },
+  "effort_points": 192,
+  "openness_pct": 45.7,
+  "data_holding_resources": [
+   "aws_db_instance.orders",
+   "aws_s3_bucket.photos",
+   "aws_s3_bucket.web",
+   "aws_dynamodb_table.tracking_events",
+   "aws_msk_cluster.events",
+   "aws_ecr_repository.api",
+   "aws_cognito_user_pool.customers",
+   "aws_cloudwatch_log_group.api"
+  ],
+  "hardcoded_provider_ids": 4,
+  "decouple_first": [
+   "aws_kms_key.data (T3, referenced by 2)",
+   "aws_iam_role.eks (T3, referenced by 1)",
+   "aws_iam_role.lambda (T3, referenced by 1)",
+   "aws_iam_role.sfn (T3, referenced by 1)",
+   "aws_bedrock_guardrail.claims (T3, referenced by 0)",
+   "aws_iam_policy.app (T3, referenced by 0)",
+   "aws_lambda_event_source_mapping.tracking_stream (T3, referenced by 0)",
+   "aws_s3_bucket_object_lock_configuration.photos (T3, referenced by 0)"
+  ]
+ },
+ "scenario_after": {
+  "resources": 31,
+  "tiers": {
+   "T0": 9,
+   "T1": 9,
+   "T2": 6,
+   "T3": 7
+  },
+  "sdk_clients": 9,
+  "sdk_tiers": {
+   "T0": 3,
+   "T1": 5,
+   "T3": 1
+  },
+  "effort_points": 134,
+  "openness_pct": 66.4,
+  "data_holding_resources": [
+   "aws_db_instance.orders",
+   "aws_s3_bucket.photos",
+   "aws_s3_bucket.web",
+   "aws_dynamodb_table.tracking_events",
+   "aws_msk_cluster.events",
+   "aws_ecr_repository.api",
+   "aws_cognito_user_pool.customers",
+   "aws_cloudwatch_log_group.api"
+  ],
+  "hardcoded_provider_ids": 4,
+  "decouple_first": [
+   "aws_iam_role.eks (T3, referenced by 1)",
+   "aws_iam_role.lambda (T3, referenced by 1)",
+   "aws_iam_role.sfn (T3, referenced by 1)",
+   "aws_bedrock_guardrail.claims (T3, referenced by 0)",
+   "aws_iam_policy.app (T3, referenced by 0)",
+   "aws_s3_bucket_object_lock_configuration.photos (T3, referenced by 0)",
+   "aws_sfn_state_machine.claims (T3, referenced by 0)",
+   "aws_lambda_function.on_tracking_event (T2, referenced by 2)"
+  ]
+ },
+ "resources": [
+  {
+   "resource": "aws_db_instance.orders",
+   "file": "data.tf",
+   "tier": "T0",
+   "points": 1,
+   "category": "data",
+   "data": true,
+   "exit": "PostgreSQL engine: pg_dump or logical replication to any PostgreSQL",
+   "depends_on": [
+    "aws_kms_key.data"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_s3_bucket.photos",
+   "file": "data.tf",
+   "tier": "T1",
+   "points": 2,
+   "category": "data",
+   "data": true,
+   "exit": "S3-compatible store; copy + verify; check feature gaps (ex2)",
+   "depends_on": [],
+   "referenced_by": 4
+  },
+  {
+   "resource": "aws_s3_bucket_versioning.photos",
+   "file": "data.tf",
+   "tier": "T1",
+   "points": 2,
+   "category": "data-feature",
+   "data": false,
+   "exit": "versioning exists in many S3-compatible stores, but old versions are not copied by a plain sync",
+   "depends_on": [
+    "aws_s3_bucket.photos"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_s3_bucket_object_lock_configuration.photos",
+   "file": "data.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "data-feature",
+   "data": false,
+   "exit": "WORM retention is not portable: target must support it AND retention dates must be re-applied; COMPLIANCE mode cannot be shortened",
+   "depends_on": [
+    "aws_s3_bucket.photos"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_s3_bucket_lifecycle_configuration.photos",
+   "file": "data.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "data-feature",
+   "data": false,
+   "exit": "rules and storage classes (GLACIER) are provider-specific; archived objects must be restored before copy",
+   "depends_on": [
+    "aws_s3_bucket.photos"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_s3_bucket.web",
+   "file": "data.tf",
+   "tier": "T1",
+   "points": 2,
+   "category": "data",
+   "data": true,
+   "exit": "S3-compatible store; copy + verify; check feature gaps (ex2)",
+   "depends_on": [],
+   "referenced_by": 1
+  },
+  {
+   "resource": "aws_dynamodb_table.tracking_events",
+   "file": "data.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "data",
+   "data": true,
+   "exit": "export to S3/JSON; target NoSQL or PostgreSQL JSONB; key design and query code change",
+   "depends_on": [],
+   "referenced_by": 2
+  },
+  {
+   "resource": "aws_elasticache_replication_group.sessions",
+   "file": "data.tf",
+   "tier": "T0",
+   "points": 1,
+   "category": "data",
+   "data": false,
+   "exit": "Valkey/Redis protocol; any Valkey/Redis",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_msk_cluster.events",
+   "file": "data.tf",
+   "tier": "T0",
+   "points": 1,
+   "category": "integration",
+   "data": true,
+   "exit": "Kafka protocol; MirrorMaker 2 to any Kafka",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_sqs_queue.label_jobs",
+   "file": "integration.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "integration",
+   "data": false,
+   "exit": "AMQP/Kafka/NATS queue; producer and consumer code change",
+   "depends_on": [],
+   "referenced_by": 1
+  },
+  {
+   "resource": "aws_sns_topic.delivery_updates",
+   "file": "integration.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "integration",
+   "data": false,
+   "exit": "pub/sub on Kafka/NATS/RabbitMQ; subscribers re-wired",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_lambda_function.on_tracking_event",
+   "file": "integration.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "compute",
+   "data": false,
+   "exit": "container or Knative/OpenFaaS function; handler signature and event shapes change",
+   "depends_on": [
+    "aws_iam_role.lambda"
+   ],
+   "referenced_by": 2
+  },
+  {
+   "resource": "aws_lambda_event_source_mapping.tracking_stream",
+   "file": "integration.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "integration",
+   "data": false,
+   "exit": "stream-to-function trigger has no drop-in; redesign as consumer service (CDC, Kafka consumer)",
+   "depends_on": [
+    "aws_dynamodb_table.tracking_events",
+    "aws_lambda_function.on_tracking_event"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_sfn_state_machine.claims",
+   "file": "integration.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "integration",
+   "data": false,
+   "exit": "Amazon States Language workflows: rewrite for Temporal/Argo/Camunda or code",
+   "depends_on": [
+    "aws_iam_role.sfn",
+    "aws_lambda_function.on_tracking_event"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_api_gateway_rest_api.partner",
+   "file": "integration.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "network",
+   "data": false,
+   "exit": "OpenAPI export helps; authorizers, mappings and usage plans re-done on another gateway",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_cloudwatch_event_rule.nightly",
+   "file": "integration.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "integration",
+   "data": false,
+   "exit": "cron in Kubernetes CronJob / scheduler; event patterns re-done",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_vpc.main",
+   "file": "main.tf",
+   "tier": "T1",
+   "points": 2,
+   "category": "network",
+   "data": false,
+   "exit": "re-create network in target (CIDR plan, firewall rules); IaC rewrite",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_eks_cluster.core",
+   "file": "main.tf",
+   "tier": "T0",
+   "points": 1,
+   "category": "compute",
+   "data": false,
+   "exit": "any conformant Kubernetes; manifests move, cloud-specific annotations/IRSA do not",
+   "depends_on": [
+    "aws_iam_role.eks"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_ecr_repository.api",
+   "file": "main.tf",
+   "tier": "T0",
+   "points": 1,
+   "category": "compute",
+   "data": true,
+   "exit": "OCI registry; crane/skopeo copy",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_lb.public",
+   "file": "main.tf",
+   "tier": "T1",
+   "points": 2,
+   "category": "network",
+   "data": false,
+   "exit": "any L7 load balancer / ingress controller",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_cloudfront_distribution.web",
+   "file": "main.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "network",
+   "data": false,
+   "exit": "another CDN; cache rules, edge functions and certificates re-done",
+   "depends_on": [
+    "aws_s3_bucket.web"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_route53_zone.public",
+   "file": "main.tf",
+   "tier": "T1",
+   "points": 2,
+   "category": "network",
+   "data": false,
+   "exit": "export zone file (RFC 1035), import at another DNS host; lower TTLs first",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_cognito_user_pool.customers",
+   "file": "security.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "identity",
+   "data": true,
+   "exit": "OIDC provider (e.g. Keycloak); password hashes usually not exportable -> forced reset or lazy migration",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_iam_role.eks",
+   "file": "security.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "identity",
+   "data": false,
+   "exit": "provider IAM semantics do not port; re-model as Kubernetes RBAC / workload identity / target IAM",
+   "depends_on": [],
+   "referenced_by": 1
+  },
+  {
+   "resource": "aws_iam_role.lambda",
+   "file": "security.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "identity",
+   "data": false,
+   "exit": "provider IAM semantics do not port; re-model as Kubernetes RBAC / workload identity / target IAM",
+   "depends_on": [],
+   "referenced_by": 1
+  },
+  {
+   "resource": "aws_iam_role.sfn",
+   "file": "security.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "identity",
+   "data": false,
+   "exit": "provider IAM semantics do not port; re-model as Kubernetes RBAC / workload identity / target IAM",
+   "depends_on": [],
+   "referenced_by": 1
+  },
+  {
+   "resource": "aws_iam_policy.app",
+   "file": "security.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "identity",
+   "data": false,
+   "exit": "policy language is provider-specific; each statement re-modelled",
+   "depends_on": [
+    "aws_dynamodb_table.tracking_events",
+    "aws_kms_key.data",
+    "aws_s3_bucket.photos",
+    "aws_sqs_queue.label_jobs"
+   ],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_kms_key.data",
+   "file": "security.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "security",
+   "data": false,
+   "exit": "provider-generated key material cannot be exported: decrypt and re-encrypt all data under a key you control (BYOK/HYOK/external KMS)",
+   "depends_on": [],
+   "referenced_by": 2
+  },
+  {
+   "resource": "aws_secretsmanager_secret.db",
+   "file": "security.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "security",
+   "data": false,
+   "exit": "Vault/OpenBao or target secret store; rotate on the way",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_cloudwatch_log_group.api",
+   "file": "security.tf",
+   "tier": "T2",
+   "points": 5,
+   "category": "observability",
+   "data": true,
+   "exit": "OpenTelemetry + any backend; dashboards and alerts rebuilt; decide what history to keep",
+   "depends_on": [],
+   "referenced_by": 0
+  },
+  {
+   "resource": "aws_bedrock_guardrail.claims",
+   "file": "security.tf",
+   "tier": "T3",
+   "points": 8,
+   "category": "ai",
+   "data": false,
+   "exit": "managed guardrail config does not port; rebuild checks in your own code or another guard",
+   "depends_on": [],
+   "referenced_by": 0
+  }
+ ],
+ "code": {
+  "clients": [
+   {
+    "file": "auth.py",
+    "service": "cognito-idp",
+    "tier": "T2",
+    "points": 5,
+    "exit": "standard OIDC client + admin API of the new IdP",
+    "endpoint_from_config": false
+   },
+   {
+    "file": "claims_ai.py",
+    "service": "bedrock-runtime",
+    "tier": "T2",
+    "points": 5,
+    "exit": "move to an OpenAI-compatible chat API behind one client; provider-specific request bodies and guardrail ids go",
+    "endpoint_from_config": false
+   },
+   {
+    "file": "secrets.py",
+    "service": "secretsmanager",
+    "tier": "T2",
+    "points": 5,
+    "exit": "secret store client or mounted secrets",
+    "endpoint_from_config": false
+   },
+   {
+    "file": "secrets.py",
+    "service": "kms",
+    "tier": "T3",
+    "points": 8,
+    "exit": "envelope encryption with a key you control; re-encrypt",
+    "endpoint_from_config": false
+   },
+   {
+    "file": "storage.py",
+    "service": "s3",
+    "tier": "T1",
+    "points": 2,
+    "exit": "S3 API: set endpoint_url from config and it runs against any S3-compatible store",
+    "endpoint_from_config": true
+   },
+   {
+    "file": "tracking.py",
+    "service": "dynamodb",
+    "tier": "T2",
+    "points": 5,
+    "exit": "data access layer + query rewrite",
+    "endpoint_from_config": false
+   },
+   {
+    "file": "tracking.py",
+    "service": "sqs",
+    "tier": "T2",
+    "points": 5,
+    "exit": "messaging abstraction or direct rewrite to AMQP/Kafka",
+    "endpoint_from_config": false
+   },
+   {
+    "file": "tracking.py",
+    "service": "sns",
+    "tier": "T2",
+    "points": 5,
+    "exit": "pub/sub rewrite",
+    "endpoint_from_config": false
+   },
+   {
+    "file": "workflow.py",
+    "service": "stepfunctions",
+    "tier": "T3",
+    "points": 8,
+    "exit": "workflow engine rewrite",
+    "endpoint_from_config": false
+   }
+  ],
+  "hardcoded_provider_ids": [
+   "auth.py:5: POOL_ID = \"eu-central-1_EXAMPLE\"",
+   "tracking.py:10: QUEUE_URL = \"https://sqs.eu-central-1.amazonaws.com/111122223333/label-jobs\"",
+   "tracking.py:11: TOPIC_ARN = \"arn:aws:sns:eu-central-1:111122223333:delivery-updates\"",
+   "workflow.py:10: sfn.start_execution(stateMachineArn=\"arn:aws:states:eu-central-1:111122223333:stateMachine:damage-claims\","
+  ],
+  "portable_hints": [
+   "storage.py: s3 endpoint comes from config"
+  ]
+ }
+}

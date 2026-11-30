@@ -1,0 +1,54 @@
+# Exit plan for the fictional "parcelhub" (sample_infra/). Fill in your own; check_plan.py validates it and does the arithmetic.
+# Field names are ours; the required ELEMENTS come from DORA Art. 28(8), Delegated Regulation (EU) 2024/1773 Art. 10 and Data Act Art. 25.
+service: parcelhub
+critical_or_important: true          # DORA term: does this ICT service support a critical or important function?
+owner: Head of Platform Engineering
+last_reviewed: 2026-11-02
+last_tested: 2026-06-15               # date of the last exit test (drill), not of the document
+test_scope: "S3 bucket copy + checksum verification (ex2), LLM provider switch (ex3), PostgreSQL logical replication to a test target"
+
+current_provider:
+  name: US hyperscaler, EU region
+  contract:
+    notice_period_days: 60            # Data Act Art. 25(2)(d): max 2 months
+    transitional_period_days: 30      # Art. 25(2)(a): max 30 calendar days unless the provider proves it is technically unfeasible
+    retrieval_period_days: 30         # Art. 25(2)(g): at least 30 calendar days after the transitional period
+    fixed_term_end: 2027-09-30        # early-termination penalties may apply before this date (not a switching charge)
+
+scenarios:                            # which triggers the plan covers
+  - provider_failure
+  - service_quality_deterioration
+  - persistent_service_interruption
+  - failed_service_delivery
+  - unexpected_contract_termination
+  - termination_by_us                 # e.g. breach, supervisor cannot supervise (DORA Art. 28(7))
+  - sanctions_or_forced_suspension
+  - price_or_licence_shock
+
+alternatives:
+  primary: {name: "EU-headquartered cloud (managed Kubernetes, S3-compatible storage, managed PostgreSQL)", assessed: 2026-10-20, evidence: "ex2 compatibility probe; SEAL self-assessment (sov_score.py)"}
+  fallback: {name: "colocation + self-managed Kubernetes and Ceph/Garage", assessed: 2026-10-20}
+
+data:                                 # what must move, how, and how we prove it arrived
+  - {name: parcel photos,   store: S3,              size_gb: 4200, method: "parallel copy + SHA-256 verify", verify: per-object hash,        notes: "versioning: latest only; object-lock retention re-applied at target"}
+  - {name: orders,          store: PostgreSQL 17,   size_gb: 380,  method: "logical replication, then cut-over", verify: row counts + checksums}
+  - {name: tracking events, store: DynamoDB,        size_gb: 900,  method: "export to JSON, load into PostgreSQL JSONB", verify: counts per day}
+  - {name: customer logins, store: managed IdP,     size_gb: 0.2,  method: "export users; passwords not exportable -> reset on first login", verify: user counts}
+  - {name: logs,            store: managed logging, size_gb: 1200, method: "keep 90 days only, export to object storage", verify: sampled}
+
+keys:
+  - {name: data key, type: provider-generated KMS key, exportable: false, plan: "decrypt and re-encrypt under a key we control before cut-over"}
+
+network:
+  bandwidth_gbps: 1.0
+  usable_share: 0.6                   # share of the link the copy may use
+
+runbook:                              # sequential phases; weeks of elapsed time
+  - {phase: "freeze new proprietary dependencies", weeks: 0}
+  - {phase: "build target platform + IaC rewrite", weeks: 6}
+  - {phase: "decouple queues, NoSQL, workflow (ex1 'decouple first')", weeks: 8}
+  - {phase: "bulk data copy + verify", weeks: 2}
+  - {phase: "parallel run + delta sync", weeks: 3}
+  - {phase: "cut-over + rollback window", weeks: 1}
+
+recovery: {rto_hours: 8, rpo_minutes: 15}

@@ -1,0 +1,17 @@
+# Fictional candidates scored with the structure of the European Commission's Cloud Sovereignty Framework v1.2.1 (Oct 2025).
+# The real tender used 48 criteria with defined scoring; here each objective gets ONE illustrative score 0-4 and a SEAL level 0-4
+# that YOU would justify with evidence. These are NOT assessments of any real provider.
+minimum_seal: {SOV-1: 2, SOV-2: 2, SOV-3: 2, SOV-4: 2, SOV-5: 1, SOV-6: 2, SOV-7: 2, SOV-8: 1}   # your own requirement profile
+candidates:
+  "Provider A (US hyperscaler, standard EU region)":
+    seal:  {SOV-1: 0, SOV-2: 1, SOV-3: 2, SOV-4: 1, SOV-5: 1, SOV-6: 1, SOV-7: 2, SOV-8: 2}
+    score: {SOV-1: 0, SOV-2: 1, SOV-3: 2, SOV-4: 1, SOV-5: 1, SOV-6: 1, SOV-7: 3, SOV-8: 3}
+  "Provider B (US hyperscaler, separate EU-operated sovereign partition)":
+    seal:  {SOV-1: 1, SOV-2: 2, SOV-3: 3, SOV-4: 3, SOV-5: 1, SOV-6: 1, SOV-7: 3, SOV-8: 2}
+    score: {SOV-1: 1, SOV-2: 2, SOV-3: 3, SOV-4: 3, SOV-5: 1, SOV-6: 1, SOV-7: 3, SOV-8: 3}
+  "Provider C (EU-owned cloud, own stack, open-source based)":
+    seal:  {SOV-1: 4, SOV-2: 3, SOV-3: 3, SOV-4: 3, SOV-5: 2, SOV-6: 3, SOV-7: 3, SOV-8: 3}
+    score: {SOV-1: 4, SOV-2: 3, SOV-3: 3, SOV-4: 3, SOV-5: 2, SOV-6: 4, SOV-7: 2, SOV-8: 3}
+  "Provider D (EU partner operating licensed US technology)":
+    seal:  {SOV-1: 3, SOV-2: 3, SOV-3: 3, SOV-4: 2, SOV-5: 1, SOV-6: 2, SOV-7: 3, SOV-8: 2}
+    score: {SOV-1: 3, SOV-2: 3, SOV-3: 3, SOV-4: 2, SOV-5: 1, SOV-6: 2, SOV-7: 3, SOV-8: 2}

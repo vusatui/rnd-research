@@ -1,0 +1,10 @@
+Minimum SEAL profile: SOV-1 Strategic >= 2, SOV-2 Legal & jurisdictional >= 2, SOV-3 Data & AI >= 2, SOV-4 Operational >= 2, SOV-5 Supply chain >= 1, SOV-6 Technology >= 2, SOV-7 Security & compliance >= 2, SOV-8 Environmental >= 1
+
+candidate                                                               score  gate
+Provider C (EU-owned cloud, own stack, open-source based)               75.0%  pass
+Provider D (EU partner operating licensed US technology)                56.2%  pass
+Provider B (US hyperscaler, separate EU-operated sovereign partition)   47.5%  FAIL: SOV-1 Strategic, SOV-6 Technology
+Provider A (US hyperscaler, standard EU region)                         31.2%  FAIL: SOV-1 Strategic, SOV-2 Legal & jurisdictional, SOV-4 Operational, SOV-6 Technology
+
+Weights: SOV-1 15%, SOV-2 10%, SOV-3 10%, SOV-4 15%, SOV-5 20%, SOV-6 15%, SOV-7 10%, SOV-8 5% (supply chain weighs most)
+wrote results/ex4_sov_score_2026-11-30.json

@@ -1,0 +1,20 @@
+# "What if" scenario: five refactors done BEFORE any exit, while still on the current cloud (hypothetical; tiers after the change).
+# 1. queues/topics -> the Kafka cluster that already exists   2. tracking events -> PostgreSQL (JSONB) + a Kafka consumer instead of stream triggers
+# 3. LLM calls -> one OpenAI-compatible client behind config    4. customer-managed keys in an external KMS / HSM you control (BYOK/HYOK)
+# 5. login via plain OIDC (provider admin calls behind one small adapter); secrets via a portable secret store
+resources:
+  aws_sqs_queue: T0
+  aws_sns_topic: T0
+  aws_dynamodb_table: T0
+  aws_lambda_event_source_mapping: T0
+  aws_kms_key: T1
+  aws_cognito_user_pool: T1
+  aws_secretsmanager_secret: T1
+sdk:
+  sqs: T0
+  sns: T0
+  dynamodb: T0
+  bedrock-runtime: T1
+  kms: T1
+  cognito-idp: T1
+  secretsmanager: T1

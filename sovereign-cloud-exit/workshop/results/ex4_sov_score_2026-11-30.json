@@ -1,0 +1,34 @@
+{
+ "Provider A (US hyperscaler, standard EU region)": {
+  "seal_gate": false,
+  "failed_objectives": [
+   "SOV-1",
+   "SOV-2",
+   "SOV-4",
+   "SOV-6"
+  ],
+  "sovereignty_score": 31.2,
+  "lowest_seal": 0
+ },
+ "Provider B (US hyperscaler, separate EU-operated sovereign partition)": {
+  "seal_gate": false,
+  "failed_objectives": [
+   "SOV-1",
+   "SOV-6"
+  ],
+  "sovereignty_score": 47.5,
+  "lowest_seal": 1
+ },
+ "Provider C (EU-owned cloud, own stack, open-source based)": {
+  "seal_gate": true,
+  "failed_objectives": [],
+  "sovereignty_score": 75.0,
+  "lowest_seal": 2
+ },
+ "Provider D (EU partner operating licensed US technology)": {
+  "seal_gate": true,
+  "failed_objectives": [],
+  "sovereignty_score": 56.2,
+  "lowest_seal": 1
+ }
+}

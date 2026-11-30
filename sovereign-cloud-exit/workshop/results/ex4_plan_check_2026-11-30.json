@@ -1,0 +1,93 @@
+{
+ "completeness": [
+  [
+   "scenario: provider_failure",
+   true,
+   "DORA Art. 28(8) 'possible failure on their part'"
+  ],
+  [
+   "scenario: service_quality_deterioration",
+   true,
+   "DORA Art. 28(8) 'deterioration of the quality'"
+  ],
+  [
+   "scenario: persistent_service_interruption",
+   true,
+   "RTS 2024/1773 Art. 10(a) 'unforeseen and persistent service interruptions'"
+  ],
+  [
+   "scenario: failed_service_delivery",
+   true,
+   "RTS 2024/1773 Art. 10(b) 'inappropriate or failed service delivery'"
+  ],
+  [
+   "scenario: unexpected_contract_termination",
+   true,
+   "RTS 2024/1773 Art. 10(c) 'unexpected termination'"
+  ],
+  [
+   "scenario: termination_by_us",
+   true,
+   "DORA Art. 28(7)/(8) termination circumstances"
+  ],
+  [
+   "scenario (recommended): sanctions_or_forced_suspension",
+   true,
+   "not named in the texts; the risk behind most sovereignty requests"
+  ],
+  [
+   "scenario (recommended): price_or_licence_shock",
+   true,
+   "not named in the texts; e.g. licence changes after an acquisition"
+  ],
+  [
+   "alternative solution identified",
+   true,
+   "DORA Art. 28(8) 'identify alternative solutions'"
+  ],
+  [
+   "second alternative (incl. insourcing/on-prem)",
+   true,
+   "DORA Art. 28(8) 'or reincorporate in-house'; Data Act on-premises switch"
+  ],
+  [
+   "every dataset has method + verification",
+   true,
+   "DORA Art. 28(8) 'transfer the relevant data securely'; Data Act Art. 25(2)(e) exportable data"
+  ],
+  [
+   "key material plan",
+   true,
+   "data encrypted under non-exportable keys must be re-encrypted"
+  ],
+  [
+   "tested within 12 months",
+   true,
+   "RTS 2024/1773 Art. 10 'periodic review and testing' (last test: 2026-06-15; 12 months is our policy)"
+  ],
+  [
+   "owner named",
+   true,
+   "accountability"
+  ],
+  [
+   "RTO/RPO stated",
+   true,
+   "continuity of service to clients, DORA Art. 28(8)(c)"
+  ]
+ ],
+ "clock": {
+  "notice_given": "2026-12-01",
+  "switching_starts": "2027-01-30",
+  "unfeasibility_notice_by": "2026-12-21",
+  "transitional_ends": "2027-03-01",
+  "alternative_transitional_max_end": "2027-08-30",
+  "retrieval_ends_earliest": "2027-03-31",
+  "note": "",
+  "switching_charges": "none (Art. 29(1))"
+ },
+ "gb": 6680.2,
+ "copy_days": 1.030895061728395,
+ "runbook_weeks": 20,
+ "fits_after_notice": false
+}

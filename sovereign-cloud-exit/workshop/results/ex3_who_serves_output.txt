@@ -1,0 +1,6 @@
+openrouter-gemma       google/gemma-4-26b-a4b-it:free           served by Google AI Studio     quant=unknown  uptime30m=None
+openrouter-nemotron    nvidia/nemotron-3.5-lightning:free       served by Nvidia               quant=nvfp4    uptime30m=100
+openrouter-ernie       baidu/ernie-5.5-flash-preview:free       served by Baidu                quant=unknown  uptime30m=100
+local-ollama           gemma4:e2b                               self-hosted at http://127.0.0.1:11434/v1 -> you are the host
+
+EU in-region routing probe (eu.openrouter.ai, google/gemma-4-26b-a4b-it:free): HTTP 403: Regional routing requires a Business or Enterprise plan. Upgrade at https://openrouter.ai/settings/manage-plan, then send requests to eu.ope

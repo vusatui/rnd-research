@@ -1,0 +1,24 @@
+{"id": 1, "text": "My parcel arrived with the box crushed and the lamp inside is broken. Order 55120.", "category": "damaged", "priority": "normal", "language": "en", "personal_data": false}
+{"id": 2, "text": "Tracking says delivered yesterday but nothing is at my door. Please call me on +44 7700 900123.", "category": "lost", "priority": "high", "language": "en", "personal_data": true}
+{"id": 3, "text": "The delivery is three days late. No update since Monday.", "category": "delayed", "priority": "normal", "language": "en", "personal_data": false}
+{"id": 4, "text": "You delivered my package to 14 Baker Street instead of 41 Baker Street. My name is Jane Doe.", "category": "wrong_address", "priority": "normal", "language": "en", "personal_data": true}
+{"id": 5, "text": "Can I change the colour of the label printer you sell?", "category": "other", "priority": "low", "language": "en", "personal_data": false}
+{"id": 6, "text": "Das Paket kam völlig durchnässt an, der Laptop darin startet nicht mehr. Bitte dringend klären, Schaden über 1.200 Euro.", "category": "damaged", "priority": "high", "language": "de", "personal_data": false}
+{"id": 7, "text": "Meine Sendung ist seit zwei Wochen verschwunden, die Sendungsverfolgung zeigt nichts mehr an.", "category": "lost", "priority": "high", "language": "de", "personal_data": false}
+{"id": 8, "text": "Die Lieferung verspätet sich schon wieder um einen Tag. Kein großes Problem, nur zur Info.", "category": "delayed", "priority": "low", "language": "de", "personal_data": false}
+{"id": 9, "text": "Le colis a été livré chez mon voisin au mauvais numéro. Je m'appelle Marc Dubois, 12 rue des Lilas, Lyon.", "category": "wrong_address", "priority": "normal", "language": "fr", "personal_data": true}
+{"id": 10, "text": "Mon colis est arrivé avec trois verres cassés sur six.", "category": "damaged", "priority": "normal", "language": "fr", "personal_data": false}
+{"id": 11, "text": "Livraison prévue hier, toujours rien aujourd'hui. Les médicaments à l'intérieur sont urgents.", "category": "delayed", "priority": "high", "language": "fr", "personal_data": false}
+{"id": 12, "text": "El paquete nunca llegó y el seguimiento dice 'devuelto al remitente'. Mi correo es lucia.garcia@example.com.", "category": "lost", "priority": "normal", "language": "es", "personal_data": true}
+{"id": 13, "text": "¿Ofrecen descuentos para envíos de empresa?", "category": "other", "priority": "low", "language": "es", "personal_data": false}
+{"id": 14, "text": "La scatola è arrivata aperta e manca metà del contenuto, il resto è rovinato.", "category": "damaged", "priority": "normal", "language": "it", "personal_data": false}
+{"id": 15, "text": "Il pacco è stato consegnato all'indirizzo sbagliato, in un'altra città.", "category": "wrong_address", "priority": "high", "language": "it", "personal_data": false}
+{"id": 16, "text": "Paczka spóźnia się już tydzień, a to prezent na urodziny w sobotę.", "category": "delayed", "priority": "high", "language": "pl", "personal_data": false}
+{"id": 17, "text": "Przesyłka zaginęła. Proszę o kontakt: Anna Kowalska, tel. 600 100 200.", "category": "lost", "priority": "normal", "language": "pl", "personal_data": true}
+{"id": 18, "text": "Het pakket is beschadigd aangekomen, de hoek is ingedeukt maar de inhoud lijkt in orde.", "category": "damaged", "priority": "low", "language": "nl", "personal_data": false}
+{"id": 19, "text": "Kunnen jullie ook op zondag bezorgen?", "category": "other", "priority": "low", "language": "nl", "personal_data": false}
+{"id": 20, "text": "Kargom yanlış adrese teslim edilmiş, komşum da almamış.", "category": "wrong_address", "priority": "normal", "language": "tr", "personal_data": false}
+{"id": 21, "text": "Paketim iki gündür gecikiyor, ne zaman gelecek?", "category": "delayed", "priority": "normal", "language": "tr", "personal_data": false}
+{"id": 22, "text": "Order 99812 is missing: the driver photo shows a different house. Customer IBAN for refund: DE89 3704 0044 0532 0130 00.", "category": "lost", "priority": "high", "language": "en", "personal_data": true}
+{"id": 23, "text": "Je voudrais savoir si vous livrez en Suisse.", "category": "other", "priority": "low", "language": "fr", "personal_data": false}
+{"id": 24, "text": "Der Karton ist leicht eingedrückt, Inhalt unbeschädigt. Nur damit Sie es wissen.", "category": "damaged", "priority": "low", "language": "de", "personal_data": false}

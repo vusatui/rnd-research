@@ -1,0 +1,46 @@
+# Exit-difficulty catalog for the resource types used in sample_infra/ (our own classification, 2026-11-30; a heuristic, not a standard).
+# tier:  T0 open standard, runs anywhere as is     (containers, Kubernetes manifests, PostgreSQL engine, Kafka protocol, Valkey/Redis protocol)
+#        T1 de-facto standard API, several independent implementations (S3 API, OIDC, DNS zone files, OpenAI-style chat API)
+#        T2 proprietary API, equivalents exist, code or data-model change needed (queues, topics, NoSQL, functions, managed identity)
+#        T3 proprietary semantics with no drop-in equivalent, redesign needed (workflow DSL, provider IAM, non-exportable keys, stream triggers)
+# points: T0=1, T1=2, T2=5, T3=8 (relative effort weight, not person-days). data: true = holds customer data that must be moved and verified.
+aws_vpc:                          {tier: T1, category: network,        exit: "re-create network in target (CIDR plan, firewall rules); IaC rewrite"}
+aws_eks_cluster:                  {tier: T0, category: compute,        exit: "any conformant Kubernetes; manifests move, cloud-specific annotations/IRSA do not"}
+aws_ecr_repository:               {tier: T0, category: compute,        exit: "OCI registry; crane/skopeo copy", data: true}
+aws_lb:                           {tier: T1, category: network,        exit: "any L7 load balancer / ingress controller"}
+aws_cloudfront_distribution:      {tier: T2, category: network,        exit: "another CDN; cache rules, edge functions and certificates re-done"}
+aws_route53_zone:                 {tier: T1, category: network,        exit: "export zone file (RFC 1035), import at another DNS host; lower TTLs first"}
+aws_db_instance:                  {tier: T0, category: data,           exit: "PostgreSQL engine: pg_dump or logical replication to any PostgreSQL", data: true}
+aws_s3_bucket:                    {tier: T1, category: data,           exit: "S3-compatible store; copy + verify; check feature gaps (ex2)", data: true}
+aws_s3_bucket_versioning:         {tier: T1, category: data-feature,   exit: "versioning exists in many S3-compatible stores, but old versions are not copied by a plain sync"}
+aws_s3_bucket_object_lock_configuration: {tier: T3, category: data-feature, exit: "WORM retention is not portable: target must support it AND retention dates must be re-applied; COMPLIANCE mode cannot be shortened"}
+aws_s3_bucket_lifecycle_configuration:   {tier: T2, category: data-feature, exit: "rules and storage classes (GLACIER) are provider-specific; archived objects must be restored before copy"}
+aws_dynamodb_table:               {tier: T2, category: data,           exit: "export to S3/JSON; target NoSQL or PostgreSQL JSONB; key design and query code change", data: true}
+aws_elasticache_replication_group: {tier: T0, category: data,          exit: "Valkey/Redis protocol; any Valkey/Redis"}
+aws_msk_cluster:                  {tier: T0, category: integration,    exit: "Kafka protocol; MirrorMaker 2 to any Kafka", data: true}
+aws_sqs_queue:                    {tier: T2, category: integration,    exit: "AMQP/Kafka/NATS queue; producer and consumer code change"}
+aws_sns_topic:                    {tier: T2, category: integration,    exit: "pub/sub on Kafka/NATS/RabbitMQ; subscribers re-wired"}
+aws_lambda_function:              {tier: T2, category: compute,        exit: "container or Knative/OpenFaaS function; handler signature and event shapes change"}
+aws_lambda_event_source_mapping:  {tier: T3, category: integration,    exit: "stream-to-function trigger has no drop-in; redesign as consumer service (CDC, Kafka consumer)"}
+aws_sfn_state_machine:            {tier: T3, category: integration,    exit: "Amazon States Language workflows: rewrite for Temporal/Argo/Camunda or code"}
+aws_api_gateway_rest_api:         {tier: T2, category: network,        exit: "OpenAPI export helps; authorizers, mappings and usage plans re-done on another gateway"}
+aws_cloudwatch_event_rule:        {tier: T2, category: integration,    exit: "cron in Kubernetes CronJob / scheduler; event patterns re-done"}
+aws_cognito_user_pool:            {tier: T2, category: identity,       exit: "OIDC provider (e.g. Keycloak); password hashes usually not exportable -> forced reset or lazy migration", data: true}
+aws_iam_role:                     {tier: T3, category: identity,       exit: "provider IAM semantics do not port; re-model as Kubernetes RBAC / workload identity / target IAM"}
+aws_iam_policy:                   {tier: T3, category: identity,       exit: "policy language is provider-specific; each statement re-modelled"}
+aws_kms_key:                      {tier: T3, category: security,       exit: "provider-generated key material cannot be exported: decrypt and re-encrypt all data under a key you control (BYOK/HYOK/external KMS)"}
+aws_secretsmanager_secret:        {tier: T2, category: security,       exit: "Vault/OpenBao or target secret store; rotate on the way"}
+aws_cloudwatch_log_group:         {tier: T2, category: observability,  exit: "OpenTelemetry + any backend; dashboards and alerts rebuilt; decide what history to keep", data: true}
+aws_bedrock_guardrail:            {tier: T3, category: ai,             exit: "managed guardrail config does not port; rebuild checks in your own code or another guard"}
+
+# boto3 client names found in application code -> tier (same scale)
+sdk:
+  s3:              {tier: T1, exit: "S3 API: set endpoint_url from config and it runs against any S3-compatible store"}
+  dynamodb:        {tier: T2, exit: "data access layer + query rewrite"}
+  sqs:             {tier: T2, exit: "messaging abstraction or direct rewrite to AMQP/Kafka"}
+  sns:             {tier: T2, exit: "pub/sub rewrite"}
+  bedrock-runtime: {tier: T2, exit: "move to an OpenAI-compatible chat API behind one client; provider-specific request bodies and guardrail ids go"}
+  cognito-idp:     {tier: T2, exit: "standard OIDC client + admin API of the new IdP"}
+  secretsmanager:  {tier: T2, exit: "secret store client or mounted secrets"}
+  kms:             {tier: T3, exit: "envelope encryption with a key you control; re-encrypt"}
+  stepfunctions:   {tier: T3, exit: "workflow engine rewrite"}

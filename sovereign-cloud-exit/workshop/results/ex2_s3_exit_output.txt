@@ -1,0 +1,33 @@
+Starting local S3 endpoints (moto, SeaweedFS, Garage)...
+  moto (AWS S3 emulator) -> http://127.0.0.1:5011  seaweedfs -> http://127.0.0.1:8343  garage -> http://127.0.0.1:3910
+
+A. Compatibility probe (behaviour, not just HTTP 200)
+  feature                                     moto   seaweedfs      garage
+  put/get + user metadata                       ok          ok          ok
+  multipart upload                              ok          ok          ok
+  list v2 pagination                            ok          ok          ok
+  presigned GET                                 ok          ok          ok
+  server-side copy                              ok          ok          ok
+  object tagging                                ok          ok     missing
+  bucket versioning                             ok          ok     missing
+  object lock (WORM)                            ok          ok     partial
+  lifecycle rules                               ok          ok          ok
+  bucket policy                                 ok          ok     missing
+  CORS                                          ok          ok          ok
+  conditional write (If-None-Match)             ok          ok     partial
+  SHA-256 checksum                              ok          ok          ok
+  SSE-S3 encryption flag                        ok     missing     partial
+  -- seaweedfs: SSE-S3 encryption flag: InternalError (HTTP 500)
+  -- garage: object tagging: NotImplemented (HTTP 501) | bucket versioning: NotImplemented (HTTP 501) | object lock (WORM): retention accepted but the locked version could be deleted | bucket policy: NotImplemented (HTTP 501) | conditional write (If-None-Match): If-None-Match ignored: second write overwrote the object | SSE-S3 encryption flag: accepted, not reported back
+  fully working: moto 14/14, seaweedfs 13/14, garage 8/14
+
+B. Migration drill: 300 photos, versioned + tagged, from moto (AWS S3 emulator)
+  source: 300 objects (91.2 MiB first upload), 30 of them re-uploaded -> older versions exist
+  -> seaweedfs  copied 300 latest objects (82.1 MiB) in 1.52 s (54.0 MiB/s on localhost), verified 300/300 (mismatch {'sha256': 0, 'metadata': 0, 'content-type': 0}), tags 300 copied / 0 failed, old versions left behind: 30
+  -> garage     copied 300 latest objects (82.1 MiB) in 1.56 s (52.6 MiB/s on localhost), verified 300/300 (mismatch {'sha256': 0, 'metadata': 0, 'content-type': 0}), tags 0 copied / 300 failed, old versions left behind: 30
+
+C. Cut-over: sample_infra/app/storage.py against each target, env vars only
+  seaweedfs  code changes 0, env ['AWS_ACCESS_KEY_ID', 'AWS_DEFAULT_REGION', 'AWS_SECRET_ACCESS_KEY', 'PHOTO_BUCKET', 'S3_ENDPOINT'], read back ok: True
+  garage     code changes 0, env ['AWS_ACCESS_KEY_ID', 'AWS_DEFAULT_REGION', 'AWS_SECRET_ACCESS_KEY', 'PHOTO_BUCKET', 'S3_ENDPOINT'], read back ok: True
+
+wrote results/ex2_s3_exit_2026-11-30.json

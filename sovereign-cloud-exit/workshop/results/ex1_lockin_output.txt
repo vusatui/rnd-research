@@ -1,0 +1,69 @@
+Lock-in map of sample_infra - 31 Terraform resources, 9 SDK clients in app code
+
+tier  pts  resource                                             exit path
+T0      1  aws_db_instance.orders                               PostgreSQL engine: pg_dump or logical replication to any PostgreSQL
+T0      1  aws_ecr_repository.api                               OCI registry; crane/skopeo copy
+T0      1  aws_eks_cluster.core                                 any conformant Kubernetes; manifests move, cloud-specific annotations/IRSA do not
+T0      1  aws_elasticache_replication_group.sessions           Valkey/Redis protocol; any Valkey/Redis
+T0      1  aws_msk_cluster.events                               Kafka protocol; MirrorMaker 2 to any Kafka
+T1      2  aws_lb.public                                        any L7 load balancer / ingress controller
+T1      2  aws_route53_zone.public                              export zone file (RFC 1035), import at another DNS host; lower TTLs first
+T1      2  aws_s3_bucket.photos                                 S3-compatible store; copy + verify; check feature gaps (ex2)
+T1      2  aws_s3_bucket.web                                    S3-compatible store; copy + verify; check feature gaps (ex2)
+T1      2  aws_s3_bucket_versioning.photos                      versioning exists in many S3-compatible stores, but old versions are not copied by a plain sync
+T1      2  aws_vpc.main                                         re-create network in target (CIDR plan, firewall rules); IaC rewrite
+T2      5  aws_api_gateway_rest_api.partner                     OpenAPI export helps; authorizers, mappings and usage plans re-done on another gateway
+T2      5  aws_cloudfront_distribution.web                      another CDN; cache rules, edge functions and certificates re-done
+T2      5  aws_cloudwatch_event_rule.nightly                    cron in Kubernetes CronJob / scheduler; event patterns re-done
+T2      5  aws_cloudwatch_log_group.api                         OpenTelemetry + any backend; dashboards and alerts rebuilt; decide what history to keep
+T2      5  aws_cognito_user_pool.customers                      OIDC provider (e.g. Keycloak); password hashes usually not exportable -> forced reset or lazy m
+T2      5  aws_dynamodb_table.tracking_events                   export to S3/JSON; target NoSQL or PostgreSQL JSONB; key design and query code change
+T2      5  aws_lambda_function.on_tracking_event                container or Knative/OpenFaaS function; handler signature and event shapes change
+T2      5  aws_s3_bucket_lifecycle_configuration.photos         rules and storage classes (GLACIER) are provider-specific; archived objects must be restored be
+T2      5  aws_secretsmanager_secret.db                         Vault/OpenBao or target secret store; rotate on the way
+T2      5  aws_sns_topic.delivery_updates                       pub/sub on Kafka/NATS/RabbitMQ; subscribers re-wired
+T2      5  aws_sqs_queue.label_jobs                             AMQP/Kafka/NATS queue; producer and consumer code change
+T3      8  aws_bedrock_guardrail.claims                         managed guardrail config does not port; rebuild checks in your own code or another guard
+T3      8  aws_iam_policy.app                                   policy language is provider-specific; each statement re-modelled
+T3      8  aws_iam_role.eks                                     provider IAM semantics do not port; re-model as Kubernetes RBAC / workload identity / target IA
+T3      8  aws_iam_role.lambda                                  provider IAM semantics do not port; re-model as Kubernetes RBAC / workload identity / target IA
+T3      8  aws_iam_role.sfn                                     provider IAM semantics do not port; re-model as Kubernetes RBAC / workload identity / target IA
+T3      8  aws_kms_key.data                                     provider-generated key material cannot be exported: decrypt and re-encrypt all data under a key
+T3      8  aws_lambda_event_source_mapping.tracking_stream      stream-to-function trigger has no drop-in; redesign as consumer service (CDC, Kafka consumer)
+T3      8  aws_s3_bucket_object_lock_configuration.photos       WORM retention is not portable: target must support it AND retention dates must be re-applied; 
+T3      8  aws_sfn_state_machine.claims                         Amazon States Language workflows: rewrite for Temporal/Argo/Camunda or code
+
+App code (boto3 clients):
+  T2  auth.py        cognito-idp     
+  T2  claims_ai.py   bedrock-runtime 
+  T2  secrets.py     secretsmanager  
+  T3  secrets.py     kms             
+  T1  storage.py     s3                [endpoint from config]
+  T2  tracking.py    dynamodb        
+  T2  tracking.py    sqs             
+  T2  tracking.py    sns             
+  T3  workflow.py    stepfunctions   
+
+Hard-coded provider identifiers in code: 4
+  auth.py:5: POOL_ID = "eu-central-1_EXAMPLE"
+  tracking.py:10: QUEUE_URL = "https://sqs.eu-central-1.amazonaws.com/111122223333/label-jobs"
+  tracking.py:11: TOPIC_ARN = "arn:aws:sns:eu-central-1:111122223333:delivery-updates"
+  workflow.py:10: sfn.start_execution(stateMachineArn="arn:aws:states:eu-central-1:111122223333:stateMachine:damage-claims",
+
+Tiers (Terraform): {'T0': 5, 'T1': 6, 'T2': 11, 'T3': 9}   tiers (SDK): {'T1': 1, 'T2': 6, 'T3': 2}
+Effort points: 192   openness: 45.7 % (100 = all T0, 0 = all T3)
+Resources holding customer data: 8 -> aws_db_instance.orders, aws_s3_bucket.photos, aws_s3_bucket.web, aws_dynamodb_table.tracking_events, aws_msk_cluster.events, aws_ecr_repository.api, aws_cognito_user_pool.customers, aws_cloudwatch_log_group.api
+
+Decouple first (highest tier, most referenced):
+  1. aws_kms_key.data (T3, referenced by 2)
+  2. aws_iam_role.eks (T3, referenced by 1)
+  3. aws_iam_role.lambda (T3, referenced by 1)
+  4. aws_iam_role.sfn (T3, referenced by 1)
+  5. aws_bedrock_guardrail.claims (T3, referenced by 0)
+  6. aws_iam_policy.app (T3, referenced by 0)
+  7. aws_lambda_event_source_mapping.tracking_stream (T3, referenced by 0)
+  8. aws_s3_bucket_object_lock_configuration.photos (T3, referenced by 0)
+
+Scenario scenario_decouple.yaml (hypothetical refactors before exit): effort points 192 -> 134, openness 45.7 % -> 66.4 %, T3 resources 9 -> 7
+
+wrote results/ex1_lockin_2026-11-30.json
