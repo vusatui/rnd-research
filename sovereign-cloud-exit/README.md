@@ -10,6 +10,8 @@ features portable, and a runnable workshop that measures where an exit really hu
 - [`research.md`](research.md) - sources (checked 2026-11-30) with ✅/🟡/🟠/❌/🧪/🔮 markers: definitions, dated demand signals, Data Act / DORA / US law, market patterns, engineering patterns, our measurements, consensus vs disputed, open items
 - [`comparison.md`](comparison.md) - deployment patterns vs the 8 sovereignty objectives, S3 implementations as exit targets, exit paths by service type, LLM portability options, planning tools; decision guide
 - [`talk-outline.md`](talk-outline.md) - ~35 min talk, 9 segments with timing
+- [`talk-script.md`](talk-script.md) - word-for-word read-aloud script (about 34 min, simple spoken English) with 10 spoken Q&As
+- [`presentation/`](presentation/) - 25-slide Excalidraw deck: [`present.html`](presentation/present.html) (presenter view with notes + synced audience view), PDF, PNG/SVG per slide
 - [`workshop-plan.md`](workshop-plan.md) + [`workshop/`](workshop/) - 4 labs (lock-in map, object-store exit with behaviour probes and verified migration, LLM provider switch on free + local models, exit plan as code with the Data Act clock and SEAL scoring) with real measured results; free OpenRouter models only
 
 Quick start:
@@ -24,4 +26,4 @@ python ex4_exit_plan/check_plan.py && python ex4_exit_plan/sov_score.py
 python ex3_llm_exit/llm_exit.py --limit 8 --providers openrouter-nemotron,openrouter-ernie   # needs a free OPENROUTER_API_KEY
 ```
 
-Status: In progress (2026-11-30). Stage 1 done: research, comparison, talk outline, workshop plan and the tested workshop.
+Status: In progress (2026-11-30). Stages 1-2 done: research, comparison, talk outline, workshop plan, tested workshop, talk script and deck.
