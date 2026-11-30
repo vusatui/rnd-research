@@ -13,6 +13,7 @@ features portable, and a runnable workshop that measures where an exit really hu
 - [`talk-script.md`](talk-script.md) - word-for-word read-aloud script (about 34 min, simple spoken English) with 10 spoken Q&As
 - [`presentation/`](presentation/) - 25-slide Excalidraw deck: [`present.html`](presentation/present.html) (presenter view with notes + synced audience view), PDF, PNG/SVG per slide
 - [`workshop-plan.md`](workshop-plan.md) + [`workshop/`](workshop/) - 4 labs (lock-in map, object-store exit with behaviour probes and verified migration, LLM provider switch on free + local models, exit plan as code with the Data Act clock and SEAL scoring) with real measured results; free OpenRouter models only
+- [`workshop/PARTICIPANTS.md`](workshop/PARTICIPANTS.md) - participant guide: prerequisites, setup, every lab step by step with expected output, timing, troubleshooting (verified from a clean clone on 2026-11-30)
 
 Quick start:
 
@@ -26,4 +27,4 @@ python ex4_exit_plan/check_plan.py && python ex4_exit_plan/sov_score.py
 python ex3_llm_exit/llm_exit.py --limit 8 --providers openrouter-nemotron,openrouter-ernie   # needs a free OPENROUTER_API_KEY
 ```
 
-Status: In progress (2026-11-30). Stages 1-2 done: research, comparison, talk outline, workshop plan, tested workshop, talk script and deck.
+Status: Done (2026-11-30). Research, comparison, talk outline and script, 25-slide deck with presenter view, tested workshop and participant guide verified from a clean clone.
