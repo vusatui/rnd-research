@@ -1,0 +1,29 @@
+Part A - endpointing: 32 turns (2 voices x 16), phone channel + pink noise 30 dB
+cut-in = the policy fired inside a hesitation pause (the agent would talk over the caller)
+delay = ms from the true end of speech to the moment the agent may start (includes model compute)
+
+policy           cut-ins (pause turns)  cut-ins (complete turns)  median delay  p90 delay  compute ms/turn
+---------------  ---------------------  ------------------------  ------------  ---------  ---------------
+silence 200 ms                   16/16                      0/16           230        264                0
+silence 400 ms                   16/16                      0/16           430        464                0
+silence 600 ms                   15/16                      0/16           631        664                0
+silence 800 ms                    7/16                      0/16           843        878                0
+silence 1200 ms                   0/16                      0/16          1256       1282                0
+Smart Turn v3.2                   8/16                      0/16           312        367             83.6
+transcript rule                   6/16                      0/16           493        551            333.7
+
+Part B - barge-in while the agent talks (9.3 s line); caller event at 2000 ms
+missed = interruption not detected (or 'stopped' before the caller spoke = echo); stop = ms of agent talk-over
+
+condition | policy                             missed  median stop ms  false stop: backchannel  false stop: silent
+---------------------------------------------  ------  --------------  -----------------------  ------------------
+no echo | VAD 60 ms                               8/8            None                    10/10                 2/2
+no echo | VAD 200 ms                              0/8             200                    10/10                 0/2
+no echo | VAD 400 ms                              0/8             400                     7/10                 0/2
+no echo | VAD 200 ms + backchannel filter         0/8            1050                     3/10                 0/2
+echo -30 dB | VAD 60 ms                           8/8            None                    10/10                 2/2
+echo -30 dB | VAD 200 ms                          0/8             140                    10/10                 2/2
+echo -30 dB | VAD 400 ms                          0/8             340                     9/10                 0/2
+echo -30 dB | VAD 200 ms + backchannel filter     0/8             985                     4/10                 2/2
+
+(run time 31 s; synthetic piper voices, not real callers)

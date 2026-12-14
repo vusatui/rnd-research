@@ -1,0 +1,17 @@
+
+Lab 1 - latency budget, median of 5 questions; STT base.en on phone audio, piper TTS, all on one CPU box
+STT median 391 ms for 3.3 s of audio (batch after end of turn; a streaming STT hides most of this)
+
+LLM | end-of-turn policy                end wait  STT  LLM 1st token  LLM 1st sentence  TTS 1st audio  network*  = streaming  naive
+--------------------------------------  --------  ---  -------------  ----------------  -------------  --------  -----------  -----
+openrouter-lightning | silence 800 ms        843  391            267               391             79       200         1904   2082
+openrouter-lightning | Smart Turn v3.2       312  391            267               391             79       200         1373   1551
+openrouter-super | silence 800 ms            843  391            320               415             64       200         1913   2119
+openrouter-super | Smart Turn v3.2           312  391            320               415             64       200         1382   1588
+local-gemma | silence 800 ms                 843  391            173               933            157       200         2524   2674
+local-gemma | Smart Turn v3.2                312  391            173               933            157       200         1993   2143
+
+all numbers in ms; * network + jitter buffer is an ASSUMPTION (200 ms), not measured. Human turn gap ~200 ms.
+A turn that needs two tool calls first (lab 4: verify_caller + get_account_summary) adds ~2 x 0.51 s = 1.0 s of dead air before the first word, unless the agent says a filler sentence first.
+
+free requests this run: {'openrouter-lightning': 5, 'openrouter-super': 5, 'local-gemma': 5} (streamed answers are not cached: they are timings)

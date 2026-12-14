@@ -1,0 +1,145 @@
+{
+ "stacks_usd_per_min": {
+  "self-built cascade (Deepgram STT + text LLM + Aura-2 TTS)": 0.0279,
+  "Twilio ConversationRelay + text LLM": 0.0823,
+  "Deepgram Voice Agent API (Standard)": 0.0835,
+  "Retell (infra + platform voice + GPT 5.4 mini)": 0.1025,
+  "Vapi (hosting + models at cost)": 0.1055,
+  "ElevenLabs Agents (+ text LLM)": 0.0923,
+  "Amazon Connect voice (Nova Sonic incl.)": 0.0465,
+  "OpenAI gpt-realtime-2.1, no cache": 0.2437,
+  "OpenAI gpt-realtime-2.1, cached history": 0.0515,
+  "OpenAI gpt-realtime-2.1-mini, cached history": 0.0239
+ },
+ "llm_usd_per_min": 0.0038,
+ "lab4_tokens_per_call": [
+  6821.5625,
+  166.65625
+ ],
+ "per_contact": {
+  "0.75|0.3|self-built cascade (Deepgram STT + text LLM + Aura-2 TTS)": 3.262,
+  "0.75|0.3|ElevenLabs Agents (+ text LLM)": 3.519,
+  "0.75|0.3|OpenAI gpt-realtime-2.1, cached history": 3.356,
+  "0.75|0.5|self-built cascade (Deepgram STT + text LLM + Aura-2 TTS)": 2.362,
+  "0.75|0.5|ElevenLabs Agents (+ text LLM)": 2.619,
+  "0.75|0.5|OpenAI gpt-realtime-2.1, cached history": 2.456,
+  "0.75|0.7|self-built cascade (Deepgram STT + text LLM + Aura-2 TTS)": 1.462,
+  "0.75|0.7|ElevenLabs Agents (+ text LLM)": 1.719,
+  "0.75|0.7|OpenAI gpt-realtime-2.1, cached history": 1.556
+ },
+ "prices": {
+  "telephony_inbound_min": {
+   "usd": 0.0085,
+   "src": "https://www.twilio.com/en-us/voice/pricing/us",
+   "note": "Twilio US local number, receive calls"
+  },
+  "deepgram_nova3_stream_min": {
+   "usd": 0.0048,
+   "src": "https://deepgram.com/pricing",
+   "note": "Nova-3 monolingual streaming, promo (was 0.0077)"
+  },
+  "deepgram_aura2_per_1k_chars": {
+   "usd": 0.03,
+   "src": "https://deepgram.com/pricing"
+  },
+  "deepgram_voice_agent_min": {
+   "usd": 0.075,
+   "src": "https://deepgram.com/pricing",
+   "note": "Voice Agent API Standard: STT + managed LLM + TTS"
+  },
+  "twilio_conversation_relay_min": {
+   "usd": 0.07,
+   "src": "https://www.twilio.com/en-us/voice/pricing/us",
+   "note": "ConversationRelay; your LLM is extra"
+  },
+  "retell_infra_min": {
+   "usd": 0.055,
+   "src": "https://www.retellai.com/pricing"
+  },
+  "retell_tts_min": {
+   "usd": 0.015,
+   "src": "https://www.retellai.com/pricing",
+   "note": "Retell platform voices"
+  },
+  "retell_llm_min": {
+   "usd": 0.024,
+   "src": "https://www.retellai.com/pricing",
+   "note": "GPT 5.4 mini as listed by Retell"
+  },
+  "vapi_hosting_min": {
+   "usd": 0.05,
+   "src": "https://vapi.ai/pricing"
+  },
+  "vapi_models_min": {
+   "usd": 0.047,
+   "src": "https://vapi.ai/pricing",
+   "note": "middle of Vapi's own calculator ranges: Deepgram 0.0097 + OpenAI 0.026 + ElevenLabs 0.019"
+  },
+  "elevenlabs_agents_min": {
+   "usd": 0.08,
+   "src": "https://elevenlabs.io/pricing/agents",
+   "note": "LLM and telephony at cost, extra"
+  },
+  "amazon_connect_voice_min": {
+   "usd": 0.038,
+   "src": "https://aws.amazon.com/products/connect/customer/pricing/appendix/",
+   "note": "voice service, Nova Sonic included; telephony extra"
+  },
+  "openai_realtime_2_1": {
+   "audio_in_per_m": 32.0,
+   "audio_cached_per_m": 0.4,
+   "audio_out_per_m": 64.0,
+   "text_in_per_m": 4.0,
+   "src": "https://developers.openai.com/api/docs/pricing"
+  },
+  "openai_realtime_2_1_mini": {
+   "audio_in_per_m": 10.0,
+   "audio_cached_per_m": 0.3,
+   "audio_out_per_m": 20.0,
+   "text_in_per_m": 0.6,
+   "src": "https://developers.openai.com/api/docs/pricing"
+  },
+  "openai_audio_tokens_per_s": {
+   "user": 10,
+   "assistant": 20,
+   "src": "https://developers.openai.com/api/docs/guides/voice-latency-cost?voice-api=realtime",
+   "note": "1 token per 100 ms of user audio, 1 per 50 ms of assistant audio"
+  },
+  "text_llm_per_m": {
+   "in": 2.0,
+   "out": 10.0,
+   "src": "https://platform.openai.com/docs/pricing",
+   "note": "gpt-6.1-sol list price as recorded in ../ai-finops/research.md (2026-11)"
+  },
+  "human_agent_cost_min": {
+   "usd": 0.75,
+   "assumption": true,
+   "note": "fully loaded cost of a human agent minute; replace with yours"
+  },
+  "human_aht_min": {
+   "value": 6.0,
+   "assumption": true,
+   "note": "average handle time when a human takes the call"
+  },
+  "call_min": {
+   "value": 4.0,
+   "assumption": true,
+   "note": "reference AI call length"
+  },
+  "talk_share": {
+   "caller": 0.4,
+   "agent": 0.4,
+   "assumption": true,
+   "note": "rest is silence/hold; most platforms bill it too"
+  },
+  "turn_every_s": {
+   "value": 15,
+   "assumption": true
+  },
+  "tts_chars_per_agent_min": {
+   "value": 900,
+   "assumption": true,
+   "note": "~150 spoken words per minute"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+Per-minute cost of a 4-minute AI call (list prices read 2026-12-07 + inbound telephony $0.0085/min; assumptions in prices.yaml)
+text-LLM share uses lab 4's measured tokens per call: 6822 prompt + 167 completion -> $0.0038/min at $2.0/$10.0 per 1M
+
+stack                                                      $/min  $/call (4 min)
+---------------------------------------------------------  -----  --------------
+OpenAI gpt-realtime-2.1-mini, cached history               0.024            0.10
+self-built cascade (Deepgram STT + text LLM + Aura-2 TTS)  0.028            0.11
+Amazon Connect voice (Nova Sonic incl.)                    0.046            0.19
+OpenAI gpt-realtime-2.1, cached history                    0.051            0.21
+Twilio ConversationRelay + text LLM                        0.082            0.33
+Deepgram Voice Agent API (Standard)                        0.084            0.33
+ElevenLabs Agents (+ text LLM)                             0.092            0.37
+Retell (infra + platform voice + GPT 5.4 mini)             0.102            0.41
+Vapi (hosting + models at cost)                            0.105            0.42
+OpenAI gpt-realtime-2.1, no cache                          0.244            0.97
+
+Speech-to-speech, model only (no telephony): cost per minute grows with call length (each answer re-reads the conversation)
+call length  realtime-2.1 no cache $/min  realtime-2.1 cached $/min  2.1-mini cached $/min
+-----------  ---------------------------  -------------------------  ---------------------
+1 min call                         0.097                      0.041                  0.014
+2 min call                         0.143                      0.042                  0.015
+4 min call                         0.235                      0.043                  0.015
+8 min call                         0.420                      0.045                  0.017
+12 min call                        0.604                      0.048                  0.019
+
+Cost per contact incl. escalations (AI call 4 min; escalated calls also take a human AHT of 6 min)
+scenario                           human only $  self-built $  ElevenLabs $  realtime cached $
+---------------------------------  ------------  ------------  ------------  -----------------
+human $0.75/min | containment 30%          4.50          3.26          3.52               3.36
+human $0.75/min | containment 50%          4.50          2.36          2.62               2.46
+human $0.75/min | containment 70%          4.50          1.46          1.72               1.56
+
+Break-even containment (AI cheaper than human-only when containment is above this):
+case                                                        break-even containment
+----------------------------------------------------------  ----------------------
+human $0.75/min | self-built cascade (Deepgram STT + text                       2%
+human $0.75/min | ElevenLabs Agents (+ text LLM)                                8%
+human $0.75/min | OpenAI gpt-realtime-2.1, cached history                       5%
+
+Gartner forecasts GenAI cost per resolution above $3 by 2030 (forecast, not a measurement).

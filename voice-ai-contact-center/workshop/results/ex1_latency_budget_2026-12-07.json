@@ -1,0 +1,224 @@
+{
+ "summary": {
+  "stt_ms": 391,
+  "endpoint_wait_ms": {
+   "silence 800 ms": 843,
+   "Smart Turn v3.2": 312
+  },
+  "network_ms_assumed": 200,
+  "providers": {
+   "openrouter-lightning": {
+    "ttft_s": 267,
+    "ttfs_s": 391,
+    "total_s": 488,
+    "tts_first_s": 79,
+    "tts_total_s": 160,
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "streaming_ms | silence 800 ms": 1904,
+    "naive_ms | silence 800 ms": 2082,
+    "streaming_ms | Smart Turn v3.2": 1373,
+    "naive_ms | Smart Turn v3.2": 1551
+   },
+   "openrouter-super": {
+    "ttft_s": 320,
+    "ttfs_s": 415,
+    "total_s": 547,
+    "tts_first_s": 64,
+    "tts_total_s": 138,
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "streaming_ms | silence 800 ms": 1913,
+    "naive_ms | silence 800 ms": 2119,
+    "streaming_ms | Smart Turn v3.2": 1382,
+    "naive_ms | Smart Turn v3.2": 1588
+   },
+   "local-gemma": {
+    "ttft_s": 173,
+    "ttfs_s": 933,
+    "total_s": 1016,
+    "tts_first_s": 157,
+    "tts_total_s": 224,
+    "model": "gemma4:e2b",
+    "streaming_ms | silence 800 ms": 2524,
+    "naive_ms | silence 800 ms": 2674,
+    "streaming_ms | Smart Turn v3.2": 1993,
+    "naive_ms | Smart Turn v3.2": 2143
+   }
+  },
+  "tool_step_s_from_lab4": 0.51
+ },
+ "stt": [
+  {
+   "said": "Hi, my power's gone off at LS1 4AB. Do you know when it'll be back?",
+   "heard": "Hi, my power's gone off at LS14AB. Do you know when it'll be back?",
+   "stt_s": 0.62,
+   "audio_s": 4.44
+  },
+  {
+   "said": "Can I pay my bill over four months?",
+   "heard": "Can I pay my bill over four months?",
+   "stt_s": 0.391,
+   "audio_s": 2.1
+  },
+  {
+   "said": "What's the cheapest way to pay, direct debit or card?",
+   "heard": "What's the cheapest way to pay, direct debit or card?",
+   "stt_s": 0.328,
+   "audio_s": 3.38
+  },
+  {
+   "said": "I've just moved in. How do I set up an account?",
+   "heard": "How do I set up an account?",
+   "stt_s": 0.325,
+   "audio_s": 2.39
+  },
+  {
+   "said": "My bill looks higher than usual this month. Why could that be?",
+   "heard": "My bill looks higher than usual this month. Why could that be?",
+   "stt_s": 0.407,
+   "audio_s": 3.28
+  }
+ ],
+ "llm": {
+  "openrouter-lightning": [
+   {
+    "text": "I'm sorry to hear that. I'll check the status for LS14AB and get back to you shortly.",
+    "ttft_s": 0.72,
+    "ttfs_s": 0.796,
+    "total_s": 0.878,
+    "tts_first_s": 0.079,
+    "tts_total_s": 0.238,
+    "question": "Hi, my power's gone off at LS1 4AB. Do you know when it'll be back?"
+   },
+   {
+    "text": "Yes, we can spread your bill over four months. Would you like to set that up now?",
+    "ttft_s": 0.296,
+    "ttfs_s": 0.364,
+    "total_s": 0.42,
+    "tts_first_s": 0.049,
+    "tts_total_s": 0.095,
+    "question": "Can I pay my bill over four months?"
+   },
+   {
+    "text": "Direct debit is the cheapest payment method.",
+    "ttft_s": 0.258,
+    "ttfs_s": 0.296,
+    "total_s": 0.3,
+    "tts_first_s": 0.066,
+    "tts_total_s": 0.068,
+    "question": "What's the cheapest way to pay, direct debit or card?"
+   },
+   {
+    "text": "To set up an account, you'll need to visit our website or download our app. I can help you with the process if you have your personal details ready.",
+    "ttft_s": 0.267,
+    "ttfs_s": 0.391,
+    "total_s": 0.488,
+    "tts_first_s": 0.083,
+    "tts_total_s": 0.16,
+    "question": "I've just moved in. How do I set up an account?"
+   },
+   {
+    "text": "There are a few common reasons for a higher bill: your energy usage may have increased, the weather has been colder, or you might be on a standard variable tariff. I can check your account details to see what's affecting your charges.",
+    "ttft_s": 0.267,
+    "ttfs_s": 0.592,
+    "total_s": 0.694,
+    "tts_first_s": 0.2,
+    "tts_total_s": 0.287,
+    "question": "My bill looks higher than usual this month. Why could that be?"
+   }
+  ],
+  "openrouter-super": [
+   {
+    "text": "I'm sorry to hear that. Please check your local network operator's website for the latest outage updates for your area.",
+    "ttft_s": 0.656,
+    "ttfs_s": 0.758,
+    "total_s": 0.859,
+    "tts_first_s": 0.064,
+    "tts_total_s": 0.241,
+    "question": "Hi, my power's gone off at LS1 4AB. Do you know when it'll be back?"
+   },
+   {
+    "text": "Yes, we can set up a payment plan for you. Would you like me to transfer you to our billing team?",
+    "ttft_s": 0.605,
+    "ttfs_s": 0.846,
+    "total_s": 0.896,
+    "tts_first_s": 0.055,
+    "tts_total_s": 0.101,
+    "question": "Can I pay my bill over four months?"
+   },
+   {
+    "text": "Direct debit is usually the cheapest way to pay.",
+    "ttft_s": 0.289,
+    "ttfs_s": 0.374,
+    "total_s": 0.377,
+    "tts_first_s": 0.045,
+    "tts_total_s": 0.046,
+    "question": "What's the cheapest way to pay, direct debit or card?"
+   },
+   {
+    "text": "You can set up an account on our website or mobile app. Just click \"Sign Up\" and follow the steps to enter your details.",
+    "ttft_s": 0.287,
+    "ttfs_s": 0.382,
+    "total_s": 0.508,
+    "tts_first_s": 0.078,
+    "tts_total_s": 0.169,
+    "question": "I've just moved in. How do I set up an account?"
+   },
+   {
+    "text": "It could be due to increased energy usage or a change in your tariff. Would you like me to pull up your account to check the details?",
+    "ttft_s": 0.32,
+    "ttfs_s": 0.415,
+    "total_s": 0.547,
+    "tts_first_s": 0.073,
+    "tts_total_s": 0.138,
+    "question": "My bill looks higher than usual this month. Why could that be?"
+   }
+  ],
+  "local-gemma": [
+   {
+    "text": "I am sorry to hear about your power cut. Please check our power restoration map for an estimated time.",
+    "ttft_s": 11.852,
+    "ttfs_s": 12.327,
+    "total_s": 13.031,
+    "tts_first_s": 0.206,
+    "tts_total_s": 0.286,
+    "question": "Hi, my power's gone off at LS1 4AB. Do you know when it'll be back?"
+   },
+   {
+    "text": "You can set up a payment arrangement through our online portal. Please log in to check your options.",
+    "ttft_s": 0.256,
+    "ttfs_s": 1.115,
+    "total_s": 1.539,
+    "tts_first_s": 0.156,
+    "tts_total_s": 0.224,
+    "question": "Can I pay my bill over four months?"
+   },
+   {
+    "text": "Direct debit is generally the cheapest payment option. You can also set up a direct debit with us.",
+    "ttft_s": 0.168,
+    "ttfs_s": 0.528,
+    "total_s": 1.016,
+    "tts_first_s": 0.1,
+    "tts_total_s": 0.203,
+    "question": "What's the cheapest way to pay, direct debit or card?"
+   },
+   {
+    "text": "You can set up an account online through our website or by calling us directly.",
+    "ttft_s": 0.173,
+    "ttfs_s": 0.933,
+    "total_s": 0.979,
+    "tts_first_s": 0.201,
+    "tts_total_s": 0.204,
+    "question": "I've just moved in. How do I set up an account?"
+   },
+   {
+    "text": "I can check your usage for you. Please confirm your account number.",
+    "ttft_s": 0.163,
+    "ttfs_s": 0.529,
+    "total_s": 0.986,
+    "tts_first_s": 0.157,
+    "tts_total_s": 0.226,
+    "question": "My bill looks higher than usual this month. Why could that be?"
+   }
+  ]
+ }
+}

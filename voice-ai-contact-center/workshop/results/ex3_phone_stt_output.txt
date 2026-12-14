@@ -1,0 +1,55 @@
+Entity accuracy: 20 utterances (10 sentences x 2 synthetic voices) per cell
+an utterance counts if the entity (number, postcode, name, email, intent phrase) is in the transcript in any accepted form
+
+model     clean 16 kHz  phone  phone + street 10 dB  phone + babble 5 dB  s/utterance    RTF
+--------  ------------  -----  --------------------  -------------------  -----------  -----
+tiny.en          13/20  13/20                  7/20                 4/20        0.264  0.081
+base.en          15/20  15/20                  8/20                 6/20        0.335  0.102
+small.en         16/20  15/20                 14/20                 8/20        0.827  0.252
+
+Domain prompt (whisper initial_prompt with keyterms), noisy phone audio:
+model | condition                no prompt  generic domain prompt  prompt with the caller's CRM details
+-------------------------------  ---------  ---------------------  ------------------------------------
+tiny.en | phone + street 10 dB        7/20                   7/20                                 14/20
+tiny.en | phone + babble 5 dB         4/20                   5/20                                  7/20
+base.en | phone + street 10 dB        8/20                   9/20                                 16/20
+base.en | phone + babble 5 dB         6/20                   6/20                                 12/20
+small.en | phone + street 10 dB      14/20                  12/20                                 17/20
+small.en | phone + babble 5 dB        8/20                   9/20                                 12/20
+
+Per entity type, phone channel (both voices):
+entity            tiny.en  base.en  small.en
+----------------  -------  -------  --------
+account               2/2      2/2       2/2
+postcode              0/2      1/2       1/2
+amount                2/2      2/2       2/2
+name                  1/2      0/2       1/2
+meter                 2/2      2/2       2/2
+email                 0/2      1/2       0/2
+reference             2/2      2/2       2/2
+phone                 0/2      2/2       1/2
+intent-debit          2/2      1/2       2/2
+intent-complaint      2/2      2/2       2/2
+  small.en missed email      said 'My email is anna dot k at mailbox dot com.' -> heard 'My email is Anna.k at Mailbox.hump.'
+  small.en missed postcode   said 'The postcode is L S one, four A B.' -> heard 'The postcode is LS1 for a B.'
+  small.en missed name       said "My name is Siobhan O'Callaghan." -> heard 'My name is Siobhan Okalikin.'
+  small.en missed email      said 'My email is anna dot k at mailbox dot com.' -> heard 'My email is Anna.KaitMailbooks.com'
+  small.en missed phone      said 'My mobile is oh seven seven zero zero, nine zero zero one two three.' -> heard 'My mobile is 07700 90123.'
+
+No caller speech (line noise, street noise, background talkers, hold music, DTMF): clips where the model still wrote text
+model | setting              clips with text
+---------------------------  ---------------
+tiny.en | vad_filter=False               3/5
+tiny.en | vad_filter=True                1/5
+base.en | vad_filter=False               2/5
+base.en | vad_filter=True                1/5
+small.en | vad_filter=False              2/5
+small.en | vad_filter=True               1/5
+  tiny.en   street noise       -> "Okay, one. One eye on that one's one, what does this even mean? Do you"
+  tiny.en   background talkers -> "We're going to get more. We're going to get more."
+  tiny.en   DTMF keypad        -> "I'm going to have to do that."
+  base.en   background talkers -> "We're going to the market. We're going to the market. We're going to t"
+  base.en   hold music         -> 'you'
+  small.en  background talkers -> "We're going to the market."
+
+(run time 478 s; synthetic piper voices, simulated channel and noise - not real calls)

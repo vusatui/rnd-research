@@ -1,0 +1,18 @@
+# One OpenAI-compatible client for every model in the labs. Switching a model = editing this file, never the code.
+# OpenRouter: ':free' models only (the client refuses anything else). The free list changes often: python list_free_models.py
+# Checked 2026-12-07: both OpenRouter models below are free, support tool calling and were served by NVIDIA.
+openrouter-lightning:
+  base_url: https://openrouter.ai/api/v1
+  key_env: OPENROUTER_API_KEY
+  model: nvidia/nemotron-3.5-lightning:free
+  extra_body: {reasoning: {enabled: false}}
+openrouter-super:
+  base_url: https://openrouter.ai/api/v1
+  key_env: OPENROUTER_API_KEY
+  model: nvidia/nemotron-3.5-super-vl:free
+  extra_body: {reasoning: {enabled: false}}
+local-gemma:            # optional: Ollama on this machine, `ollama pull gemma4:e2b` (~3 GB)
+  base_url: http://localhost:11434/v1
+  model: gemma4:e2b
+  extra_body: {reasoning_effort: none}
+  rpm: 1000
