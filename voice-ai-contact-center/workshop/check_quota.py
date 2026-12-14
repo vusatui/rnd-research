@@ -20,4 +20,5 @@ d = json.load(urllib.request.urlopen(req, timeout=20))["data"]
 q = d.get("free_model_daily_requests") or {}
 print(f"free-model requests today (UTC day): used {q.get('used', '?')} / limit {q.get('limit', '?')} "
       f"-> remaining {q.get('remaining', '?')}")
-print("budget with the defaults: lab 1 ~10 requests, lab 4 ~150 per OpenRouter model (cached after the first run), lab 5 judge 24")
+print("budget with the defaults: lab 1 10 requests (never cached), lab 4 ~170 per OpenRouter model (cached after the first run; "
+      "--limit 4 needs ~20), lab 5 judge up to 64 (--sample openrouter-lightning: ~16)")

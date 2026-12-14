@@ -16,6 +16,8 @@ that measures all of it with free and local components.
 - [`presentation/`](presentation/) - 28-slide Excalidraw deck: [`present.html`](presentation/present.html) (presenter view with notes + synced audience view), PDF, PNG/SVG per slide
 - [`workshop-plan.md`](workshop-plan.md) + [`workshop/`](workshop/) - 5 labs (latency budget, turn-taking and barge-in, hearing entities on a phone line, resolve or hand off with a tool guard, evals and cost per resolved contact) with real measured results; free OpenRouter models and local open models only
 
+- [`workshop/PARTICIPANTS.md`](workshop/PARTICIPANTS.md) - participant guide: prerequisites, setup, every lab step by step with expected output, timing, troubleshooting (verified from a clean clone on 2026-12-14)
+
 Quick start:
 
 ```bash
@@ -28,4 +30,4 @@ python ex5_evals_cost/cost_model.py
 python ex1_latency_budget/latency.py && python ex4_resolve_handoff/agent.py --limit 4 --providers openrouter-lightning   # need a free OPENROUTER_API_KEY
 ```
 
-Status: In progress (2026-12-14). Stages 1-2 done: research, comparison, talk outline and script, 28-slide deck with presenter view, workshop plan and the tested workshop with measured results.
+Status: Done (2026-12-14). Research, comparison, talk outline and script, 28-slide deck with presenter view, tested workshop and participant guide verified from a clean clone.

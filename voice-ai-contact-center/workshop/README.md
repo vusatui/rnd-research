@@ -25,9 +25,9 @@ python ex3_phone_stt/phone_stt.py --models tiny.en,base.en   # ~3 min; all three
 cp .env.example .env                                # put a free key from https://openrouter.ai/keys into OPENROUTER_API_KEY
 python check_quota.py
 python ex1_latency_budget/latency.py                # 10 free requests
-python ex4_resolve_handoff/agent.py --limit 4 --providers openrouter-lightning   # ~40 free requests; full run ~340 (cached after)
+python ex4_resolve_handoff/agent.py --limit 4 --providers openrouter-lightning   # ~20 free requests; full run ~340 (cached after)
 python ex5_evals_cost/cost_model.py
-python ex5_evals_cost/call_evals.py --sample openrouter-lightning   # up to 32 judge requests on the committed transcripts
+python ex5_evals_cost/call_evals.py --sample openrouter-lightning   # ~16 judge requests on the committed transcripts
 ```
 
 Add `--save` to any lab to write `results/<lab>_<date>.json` and `results/<lab>_output.txt`.

@@ -35,7 +35,7 @@ python check_quota.py                               # free requests left today
 python ex1_latency_budget/latency.py                # 10 free requests (streamed, never cached)
 python ex4_resolve_handoff/agent.py                 # ~340 free requests on the first run, 0 after (cache). Quick: --limit 4 --providers openrouter-lightning
 python ex5_evals_cost/cost_model.py                 # offline
-python ex5_evals_cost/call_evals.py                 # up to 64 judge requests (cached). Offline: --no-judge
+python ex5_evals_cost/call_evals.py                 # up to 64 judge requests (cached; identical calls are asked once). Offline: --no-judge
 ```
 
 ## Measured results (2026-12-07, re-checked 2026-12-14; our box: Linux, 8 vCPU, no GPU, Python 3.13, faster-whisper 1.2.1, piper-tts 1.9.0, Smart Turn v3.2, Ollama with Gemma 4 E2B on 7 Dec)
