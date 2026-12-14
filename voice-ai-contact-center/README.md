@@ -12,6 +12,8 @@ that measures all of it with free and local components.
 - [`research.md`](research.md) - sources with ✅/🟡/🟠/❌/🧪/🔮 markers: definitions, dated demand signals, how a voice agent works, rules, market and prices, evidence on outcomes, engineering patterns, our measurements, consensus vs disputed, open items
 - [`comparison.md`](comparison.md) - IVR vs agent assist vs cascade vs speech-to-speech vs hybrid; CCaaS suites vs voice-agent platforms vs open-source frameworks; turn-detection and STT options with our numbers; cost per minute of 10 stacks; evaluation tools; decision guide
 - [`talk-outline.md`](talk-outline.md) - ~35 min talk, 10 segments with timing
+- [`talk-script.md`](talk-script.md) - word-for-word read-aloud script (about 34 min, simple spoken English) with 10 spoken Q&As
+- [`presentation/`](presentation/) - 28-slide Excalidraw deck: [`present.html`](presentation/present.html) (presenter view with notes + synced audience view), PDF, PNG/SVG per slide
 - [`workshop-plan.md`](workshop-plan.md) + [`workshop/`](workshop/) - 5 labs (latency budget, turn-taking and barge-in, hearing entities on a phone line, resolve or hand off with a tool guard, evals and cost per resolved contact) with real measured results; free OpenRouter models and local open models only
 
 Quick start:
@@ -26,4 +28,4 @@ python ex5_evals_cost/cost_model.py
 python ex1_latency_budget/latency.py && python ex4_resolve_handoff/agent.py --limit 4 --providers openrouter-lightning   # need a free OPENROUTER_API_KEY
 ```
 
-Status: In progress (2026-12-14). Stage 1 done: research, comparison, talk outline, workshop plan and the tested workshop with measured results.
+Status: In progress (2026-12-14). Stages 1-2 done: research, comparison, talk outline and script, 28-slide deck with presenter view, workshop plan and the tested workshop with measured results.
