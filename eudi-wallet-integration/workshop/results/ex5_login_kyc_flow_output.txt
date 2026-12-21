@@ -1,0 +1,60 @@
+
+== 1. Two registered intended uses, two different requests
+  [ok]   login: required ['issuing_country', 'family_name', 'given_name', 'birth_date'] optional ['personal_administrative_number']
+  [ok]   kyc: required ['family_name', 'given_name', 'birth_date', 'birth_place', 'nationality', 'resident_address', 'issuing_country'] optional ['personal_administrative_number', 'expiry_date']
+
+== 2. First login with SD-JWT VC -> account created
+  [ok]   login: {"sub": "6ZOGJzgNJ-vg5fW_XdRNYh1th1w2wVuOFneZvEGLV_M", "created": true, "match_strength": "strong", "kyc_done": false, "needs_step_up": false}
+  [ok]   ID token the app receives from the broker: {"iss": "https://idp.demo-bank.example", "sub": "6ZOGJzgNJ-vg5fW_XdRNYh1th1w2wVuOFneZvEGLV_M", "aud": "online-banking-web", "nonce": "abc", "iat": 1797843600, "exp": 1797843900, "acr": "urn:demo:eudi:pid:high", "amr": ["eudi_wallet"], "kyc_verified": false}
+  -> the app gets a pairwise sub, acr and amr; it does not get the PID attributes for a login.
+
+== 3. Second login from the same person with mdoc -> same account
+  [ok]   login: {"sub": "6ZOGJzgNJ-vg5fW_XdRNYh1th1w2wVuOFneZvEGLV_M", "created": false, "match_strength": "strong", "kyc_done": false, "needs_step_up": false}
+  -> works only because both formats are normalised to the same data identifiers (birthdate vs birth_date, ...).
+
+== 4. KYC with the 'kyc' registration -> minimal evidence record
+  {
+    "sub": "6ZOGJzgNJ-vg5fW_XdRNYh1th1w2wVuOFneZvEGLV_M",
+    "purpose": "kyc",
+    "verified_at": "2026-12-21T09:00:00+00:00",
+    "credential_format": "dc+sd-jwt",
+    "issuer": "CN=Demo PID Provider DS 01,O=Demo Member State,C=DE",
+    "issuer_cert_sha256": "25a35ca0001f1cf00de074a3804b23d33c9e8f354c2a823ffd0b6c42e14c4c15",
+    "assurance": "high (PID from a provider on the trusted list)",
+    "status_checked": "VALID at verification time",
+    "presentation_sha256": "e7075f009193efd0015a78855d857df6fd141f2210df9f5c07b85d130f7f9ea1",
+    "raw_presentation_stored": false,
+    "attributes": {
+      "family_name": "Mustermann",
+      "given_name": "Erika",
+      "birth_date": "1964-08-12",
+      "birth_place": {
+        "country": "DE",
+        "locality": "Berlin"
+      },
+      "nationality": [
+        "DE"
+      ],
+      "resident_address": "Heidestrasse 17, 51147 Koeln, DE",
+      "issuing_country": "DE"
+    },
+    "retain_until_hint": "2031-12-20 (5 years after the relationship ends, AMLR Art. 77; recompute at exit)"
+  }
+  [ok]   bytes kept: evidence record 903 B vs encrypted presentation 5205 B (raw presentation not stored)
+  [ok]   account now: {"sub": "6ZOGJzgNJ-vg5fW_XdRNYh1th1w2wVuOFneZvEGLV_M", "kyc": true, "match": "strong", "created_at": "2026-12-21T09:00:00+00:00"}
+
+== 5. Policy failures
+  [rejected as expected] KYC claims asked with the login registration (wallet refuses: over-asking) -> over_asking: request asks for ['birth_place', 'expiry_date', 'nationality', 'resident_address'] beyond the registered intended use 'login'
+  [rejected as expected] verifier misconfigured, KYC response lacks place of birth (gate: missing claim) -> missing_claim: kyc needs ['birth_place']
+  [rejected as expected] login response used for KYC (purpose mismatch) -> purpose_mismatch: response belongs to another intended use
+  [rejected as expected] PID revoked by its provider (status list) -> revoked_credential: status is INVALID
+
+== 6. A PID without personal_administrative_number (optional, Member-State specific)
+  [ok]   first login: {"sub": "NCUfxh85wkLYk6x5Pf7ds0xUqtQsTcgDyufxpoEFT9c", "created": true, "match_strength": "weak", "kyc_done": false, "needs_step_up": false}
+  [ok]   second login: {"sub": "NCUfxh85wkLYk6x5Pf7ds0xUqtQsTcgDyufxpoEFT9c", "created": false, "match_strength": "weak", "kyc_done": false, "needs_step_up": true}
+  -> names + birth date are a weak key (marriage, transliteration, twins): link once, then step up or issue your own account credential.
+
+== 7. Timing (median of 100 full login round trips incl. status check and gate)
+  [ok]   login round trip: median 1.853 ms, p95 2.585 ms
+
+Lab finished in 0.239 s

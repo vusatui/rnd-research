@@ -1,0 +1,220 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cpu_count": 8,
+  "cryptography": "51.0.1",
+  "cbor2": "6.3.0",
+  "pytest": "9.2.0",
+  "labs": {
+    "ex1_sd_jwt_vc": {
+      "credential_bytes": 3375,
+      "disclosures": 11,
+      "presentation_2_claims_bytes": 2934,
+      "presentation_all_claims_bytes": 3675,
+      "timing": {
+        "issue": {
+          "n": 200,
+          "median_ms": 0.152,
+          "p95_ms": 0.186
+        },
+        "present_2_claims": {
+          "n": 200,
+          "median_ms": 0.12,
+          "p95_ms": 0.152
+        },
+        "verify_2_claims": {
+          "n": 200,
+          "median_ms": 0.376,
+          "p95_ms": 0.407
+        },
+        "verify_all_claims": {
+          "n": 200,
+          "median_ms": 0.412,
+          "p95_ms": 0.436
+        }
+      },
+      "wall_time_s": 0.236
+    },
+    "ex2_mdoc_cbor": {
+      "credential_bytes": 2491,
+      "presentation_2_claims_bytes": 1801,
+      "presentation_all_claims_bytes": 2699,
+      "size_comparison": [
+        {
+          "subset": "2 claims (login)",
+          "sd_jwt_vc": 2929,
+          "mdoc_cbor": 1801,
+          "mdoc_b64url": 2402
+        },
+        {
+          "subset": "7 claims (KYC)",
+          "sd_jwt_vc": 3355,
+          "mdoc_cbor": 2305,
+          "mdoc_b64url": 3074
+        },
+        {
+          "subset": "all 11 claims",
+          "sd_jwt_vc": 3670,
+          "mdoc_cbor": 2699,
+          "mdoc_b64url": 3599
+        }
+      ],
+      "timing": {
+        "issue": {
+          "n": 200,
+          "median_ms": 0.1,
+          "p95_ms": 0.118
+        },
+        "present_2_claims": {
+          "n": 200,
+          "median_ms": 0.051,
+          "p95_ms": 0.052
+        },
+        "verify_2_claims": {
+          "n": 200,
+          "median_ms": 0.334,
+          "p95_ms": 0.361
+        },
+        "verify_all_claims": {
+          "n": 200,
+          "median_ms": 0.361,
+          "p95_ms": 0.382
+        }
+      },
+      "wall_time_s": 0.195
+    },
+    "ex3_oid4vp_verifier": {
+      "jar_bytes": 5258,
+      "response_jwe_bytes": {
+        "pid_sd_jwt": 4727,
+        "pid_mdoc": 4133
+      },
+      "timing": {
+        "roundtrip_sd_jwt_vc": {
+          "n": 100,
+          "median_ms": 1.838,
+          "p95_ms": 1.982
+        },
+        "roundtrip_mdoc": {
+          "n": 100,
+          "median_ms": 1.728,
+          "p95_ms": 1.848
+        }
+      },
+      "wall_time_s": 0.407
+    },
+    "ex4_trust_revocation": {
+      "chain_validation": {
+        "n": 500,
+        "median_ms": 0.084,
+        "p95_ms": 0.09
+      },
+      "status_list_sizes": [
+        {
+          "credentials": 10000,
+          "revoked_rate": 0.001,
+          "raw_bytes": 1250,
+          "compressed_bytes": 48,
+          "lst_chars": 64,
+          "encode_ms": 1.38,
+          "decode_lookup_ms": 0.012
+        },
+        {
+          "credentials": 10000,
+          "revoked_rate": 0.01,
+          "raw_bytes": 1250,
+          "compressed_bytes": 186,
+          "lst_chars": 248,
+          "encode_ms": 1.46,
+          "decode_lookup_ms": 0.013
+        },
+        {
+          "credentials": 10000,
+          "revoked_rate": 0.05,
+          "raw_bytes": 1250,
+          "compressed_bytes": 521,
+          "lst_chars": 695,
+          "encode_ms": 1.49,
+          "decode_lookup_ms": 0.018
+        },
+        {
+          "credentials": 100000,
+          "revoked_rate": 0.001,
+          "raw_bytes": 12500,
+          "compressed_bytes": 265,
+          "lst_chars": 354,
+          "encode_ms": 13.91,
+          "decode_lookup_ms": 0.021
+        },
+        {
+          "credentials": 100000,
+          "revoked_rate": 0.01,
+          "raw_bytes": 12500,
+          "compressed_bytes": 1420,
+          "lst_chars": 1894,
+          "encode_ms": 18.94,
+          "decode_lookup_ms": 0.042
+        },
+        {
+          "credentials": 100000,
+          "revoked_rate": 0.05,
+          "raw_bytes": 12500,
+          "compressed_bytes": 4632,
+          "lst_chars": 6176,
+          "encode_ms": 21.35,
+          "decode_lookup_ms": 0.089
+        },
+        {
+          "credentials": 1000000,
+          "revoked_rate": 0.001,
+          "raw_bytes": 125000,
+          "compressed_bytes": 2221,
+          "lst_chars": 2962,
+          "encode_ms": 139.3,
+          "decode_lookup_ms": 0.171
+        },
+        {
+          "credentials": 1000000,
+          "revoked_rate": 0.01,
+          "raw_bytes": 125000,
+          "compressed_bytes": 13950,
+          "lst_chars": 18600,
+          "encode_ms": 206.15,
+          "decode_lookup_ms": 0.307
+        },
+        {
+          "credentials": 1000000,
+          "revoked_rate": 0.05,
+          "raw_bytes": 125000,
+          "compressed_bytes": 45066,
+          "lst_chars": 60088,
+          "encode_ms": 303.87,
+          "decode_lookup_ms": 0.775
+        }
+      ],
+      "wall_time_s": 0.869
+    },
+    "ex5_login_kyc_flow": {
+      "evidence_bytes": 903,
+      "presentation_bytes": 5205,
+      "timing": {
+        "login_roundtrip": {
+          "n": 100,
+          "median_ms": 1.853,
+          "p95_ms": 2.585
+        }
+      },
+      "wall_time_s": 0.239
+    }
+  },
+  "pytest_summary": "40 passed in 2.01s",
+  "wall_times": [
+    "ex1_sd_jwt_vc/sd_jwt_vc.py 330 ms",
+    "ex2_mdoc_cbor/mdoc_lab.py 309 ms",
+    "ex3_oid4vp_verifier/verifier.py 513 ms",
+    "ex4_trust_revocation/trust_status.py 980 ms",
+    "ex5_login_kyc_flow/flow.py 341 ms",
+    "pytest 2256 ms"
+  ]
+}

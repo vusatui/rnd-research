@@ -1,0 +1,35 @@
+{
+  "lab": "ex1_sd_jwt_vc",
+  "credential_bytes": 3375,
+  "disclosures": 11,
+  "presentation_2_claims_bytes": 2934,
+  "presentation_all_claims_bytes": 3675,
+  "timing": {
+    "issue": {
+      "n": 200,
+      "median_ms": 0.152,
+      "p95_ms": 0.186
+    },
+    "present_2_claims": {
+      "n": 200,
+      "median_ms": 0.12,
+      "p95_ms": 0.152
+    },
+    "verify_2_claims": {
+      "n": 200,
+      "median_ms": 0.376,
+      "p95_ms": 0.407
+    },
+    "verify_all_claims": {
+      "n": 200,
+      "median_ms": 0.412,
+      "p95_ms": 0.436
+    }
+  },
+  "wall_time_s": 0.236,
+  "env": {
+    "python": "3.13.5",
+    "machine": "x86_64",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41"
+  }
+}

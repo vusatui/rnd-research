@@ -1,0 +1,6 @@
+ex1_sd_jwt_vc/sd_jwt_vc.py 330 ms
+ex2_mdoc_cbor/mdoc_lab.py 309 ms
+ex3_oid4vp_verifier/verifier.py 513 ms
+ex4_trust_revocation/trust_status.py 980 ms
+ex5_login_kyc_flow/flow.py 341 ms
+pytest 2256 ms

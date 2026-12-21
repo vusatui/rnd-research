@@ -1,0 +1,97 @@
+{
+  "lab": "ex4_trust_revocation",
+  "chain_validation": {
+    "n": 500,
+    "median_ms": 0.084,
+    "p95_ms": 0.09
+  },
+  "status_list_sizes": [
+    {
+      "credentials": 10000,
+      "revoked_rate": 0.001,
+      "raw_bytes": 1250,
+      "compressed_bytes": 48,
+      "lst_chars": 64,
+      "encode_ms": 1.38,
+      "decode_lookup_ms": 0.012
+    },
+    {
+      "credentials": 10000,
+      "revoked_rate": 0.01,
+      "raw_bytes": 1250,
+      "compressed_bytes": 186,
+      "lst_chars": 248,
+      "encode_ms": 1.46,
+      "decode_lookup_ms": 0.013
+    },
+    {
+      "credentials": 10000,
+      "revoked_rate": 0.05,
+      "raw_bytes": 1250,
+      "compressed_bytes": 521,
+      "lst_chars": 695,
+      "encode_ms": 1.49,
+      "decode_lookup_ms": 0.018
+    },
+    {
+      "credentials": 100000,
+      "revoked_rate": 0.001,
+      "raw_bytes": 12500,
+      "compressed_bytes": 265,
+      "lst_chars": 354,
+      "encode_ms": 13.91,
+      "decode_lookup_ms": 0.021
+    },
+    {
+      "credentials": 100000,
+      "revoked_rate": 0.01,
+      "raw_bytes": 12500,
+      "compressed_bytes": 1420,
+      "lst_chars": 1894,
+      "encode_ms": 18.94,
+      "decode_lookup_ms": 0.042
+    },
+    {
+      "credentials": 100000,
+      "revoked_rate": 0.05,
+      "raw_bytes": 12500,
+      "compressed_bytes": 4632,
+      "lst_chars": 6176,
+      "encode_ms": 21.35,
+      "decode_lookup_ms": 0.089
+    },
+    {
+      "credentials": 1000000,
+      "revoked_rate": 0.001,
+      "raw_bytes": 125000,
+      "compressed_bytes": 2221,
+      "lst_chars": 2962,
+      "encode_ms": 139.3,
+      "decode_lookup_ms": 0.171
+    },
+    {
+      "credentials": 1000000,
+      "revoked_rate": 0.01,
+      "raw_bytes": 125000,
+      "compressed_bytes": 13950,
+      "lst_chars": 18600,
+      "encode_ms": 206.15,
+      "decode_lookup_ms": 0.307
+    },
+    {
+      "credentials": 1000000,
+      "revoked_rate": 0.05,
+      "raw_bytes": 125000,
+      "compressed_bytes": 45066,
+      "lst_chars": 60088,
+      "encode_ms": 303.87,
+      "decode_lookup_ms": 0.775
+    }
+  ],
+  "wall_time_s": 0.869,
+  "env": {
+    "python": "3.13.5",
+    "machine": "x86_64",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41"
+  }
+}

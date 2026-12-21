@@ -1,0 +1,26 @@
+{
+  "lab": "ex3_oid4vp_verifier",
+  "jar_bytes": 5258,
+  "response_jwe_bytes": {
+    "pid_sd_jwt": 4727,
+    "pid_mdoc": 4133
+  },
+  "timing": {
+    "roundtrip_sd_jwt_vc": {
+      "n": 100,
+      "median_ms": 1.838,
+      "p95_ms": 1.982
+    },
+    "roundtrip_mdoc": {
+      "n": 100,
+      "median_ms": 1.728,
+      "p95_ms": 1.848
+    }
+  },
+  "wall_time_s": 0.407,
+  "env": {
+    "python": "3.13.5",
+    "machine": "x86_64",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41"
+  }
+}

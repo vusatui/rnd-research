@@ -1,0 +1,33 @@
+
+== 1. RFC 9901 test vector: disclosure digest
+  [ok]   decoded disclosure: ["_26bc4LT-ac6q2KI6cBW5es", "family_name", "Möbius"]
+  [ok]   SHA-256 digest matches RFC 9901 section 4.2.3: X9yH0Ajrdm1Oij4tWso9UzzKJvPoDxwmuEcO3XAdRC0
+
+== 2. Issue a PID as SD-JWT VC (ES256, x5c, cnf.jwk, status list reference)
+  header : {"alg": "ES256", "typ": "dc+sd-jwt", "x5c": ["<issuer cert DER>"]}
+  payload: {"iss": "https://pid-provider.demo.example", "iat": 1797843600, "nbf": 1797843600, "exp": 1805619600, "vct": "urn:eudi:pid:1", "_sd_alg": "sha-256", "address": {"_sd": ["9XZcE33X2-6HAg6z8tDY9bEdDgj2aOmsUYIAmL3jEDY", "Y4TT8876lxwNCtFfOMo8IQHeVg5Qh8V22LNTj6ocUko", "tY_PNXbImmaMMH75oOnwCZ3gwttFl8lVrLj3sXLJbgg"]}, "_sd": "[12 digests]", "status": {"status_list": {"idx": 7, "uri": "https://pid-provider.demo.example/status/1"}}}
+  [ok]   selectively disclosable claims: 11 disclosures; top-level _sd has 12 digests incl. 3 decoys
+  [ok]   credential size: 3375 bytes (issuer JWT 2491 + disclosures 884)
+
+== 3. Holder presents only what a login needs, bound to this verifier and nonce (KB-JWT)
+  [ok]   presentation size: 2934 bytes with 2 disclosures + KB-JWT
+  [ok]   verifier sees: {"given_name": "Erika", "family_name": "Mustermann"}
+  [ok]   issuer chain: CN=Demo PID Provider DS 01,O=Demo Member State,C=DE
+  [ok]   full KYC presentation size: 3675 bytes
+
+== 4. Attacks the verifier must reject
+  [rejected as expected] tampered disclosure (family_name changed) -> bad_disclosure: a disclosure does not match any digest in the signed payload (tampered?)
+  [rejected as expected] KB-JWT signed by another key (stolen credential) -> bad_holder_binding: KB-JWT not signed by the key in cnf (wrong holder key)
+  [rejected as expected] KB-JWT stripped -> missing_kb: holder binding required but no KB-JWT present
+  [rejected as expected] presentation replayed to another verifier (aud) -> bad_kb_aud: 'x509_hash:demo-verifier' != 'x509_hash:other'
+  [rejected as expected] presentation replayed in a new session (nonce) -> bad_kb_nonce: nonce does not match this transaction (replay?)
+  [rejected as expected] extra disclosure appended after KB-JWT (sd_hash) -> bad_kb_sd_hash: KB-JWT not bound to this exact presentation
+  [rejected as expected] credential from an issuer not on the trusted list -> untrusted_issuer: chain does not end at a trust anchor on the trusted list
+
+== 5. Timing on this machine (median of 200, ES256 via the cryptography package)
+  [ok]   issue: median 0.152 ms, p95 0.186 ms
+  [ok]   present_2_claims: median 0.12 ms, p95 0.152 ms
+  [ok]   verify_2_claims: median 0.376 ms, p95 0.407 ms
+  [ok]   verify_all_claims: median 0.412 ms, p95 0.436 ms
+
+Lab finished in 0.236 s

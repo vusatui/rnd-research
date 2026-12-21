@@ -1,0 +1,18 @@
+{
+  "lab": "ex5_login_kyc_flow",
+  "evidence_bytes": 903,
+  "presentation_bytes": 5205,
+  "timing": {
+    "login_roundtrip": {
+      "n": 100,
+      "median_ms": 1.853,
+      "p95_ms": 2.585
+    }
+  },
+  "wall_time_s": 0.239,
+  "env": {
+    "python": "3.13.5",
+    "machine": "x86_64",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41"
+  }
+}

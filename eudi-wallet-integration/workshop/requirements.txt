@@ -1,0 +1,4 @@
+# Tested with Python 3.13.5 on Linux x86_64 (2026-12-21). Python >= 3.10 should work.
+cryptography==51.0.1
+cbor2==6.3.0
+pytest==9.2.0

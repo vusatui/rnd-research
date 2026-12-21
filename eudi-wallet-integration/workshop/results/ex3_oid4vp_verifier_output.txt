@@ -1,0 +1,33 @@
+
+== 1. The verifier builds a signed request (JAR) with a DCQL query
+  [ok]   JAR header: {"alg": "ES256", "typ": "oauth-authz-req+jwt", "x5c": "[1 cert, trust anchor excluded]"}
+  [ok]   client_id: x509_hash:tPzQtZIihXmtAk8qEcr3ja5_9OnYM3Bi6QsiMLS7blM
+  [ok]   response_mode: direct_post.jwt (response encrypted to an ephemeral P-256 key, ECDH-ES + A128GCM)
+  dcql_query: {"credentials": [{"id": "pid_sd_jwt", "format": "dc+sd-jwt", "meta": {"vct_values": ["urn:eudi:pid:1"]}, "claims": [{"path": ["issuing_country"]}, {"path": ["family_name"]}, {"path": ["given_name"]}, {"path": ["birthdate"]}, {"path": ["personal_administrative_number"]}]}, {"id": "pid_mdoc", "format": "mso_mdoc", "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"}, "claims": [{"path": ["eu.europa. ...
+  [ok]   JAR size: 5258 bytes (in a cross-device flow the QR carries only client_id + request_uri)
+
+== 2. The wallet authenticates the verifier before showing anything to the user
+  [ok]   relying party: Demo Bank AG (DE)
+  [ok]   registered intended use: login
+  [ok]   asked for: birth_date, family_name, given_name, issuing_country, personal_administrative_number
+
+== 3. Full round trip, once per format
+  [ok]   pid_sd_jwt: verified: {"family_name": "Mustermann", "given_name": "Erika", "birth_date": "1964-08-12", "issuing_country": "DE", "personal_administrative_number": "DEMO-4711-0815"}
+  [ok]   pid_sd_jwt: encrypted response: 4727 bytes POSTed to https://verifier.demo-bank.example/oid4vp/response
+  [ok]   pid_mdoc: verified: {"family_name": "Mustermann", "given_name": "Erika", "birth_date": "1964-08-12", "issuing_country": "DE", "personal_administrative_number": "DEMO-4711-0815"}
+  [ok]   pid_mdoc: encrypted response: 4133 bytes POSTed to https://verifier.demo-bank.example/oid4vp/response
+
+== 4. Attacks and mistakes that must fail
+  [rejected as expected] same encrypted response posted twice -> replay: this transaction (state/nonce) was already completed
+  [rejected as expected] old vp_token replayed into a new transaction -> bad_kb_nonce: nonce does not match this transaction (replay?)
+  [rejected as expected] KYC attributes requested under a 'login' registration -> over_asking: request asks for ['birth_place', 'expiry_date', 'nationality', 'resident_address'] beyond the registered intended use 'login'
+  [rejected as expected] request signed with an access certificate from an unknown CA -> untrusted_issuer: chain does not end at a trust anchor on the trusted list
+  [rejected as expected] registration certificate belongs to another RP -> registration_mismatch: registration certificate is for another relying party
+  [rejected as expected] required claim the credential does not have (DCQL no match) -> no credential in the wallet satisfies a required credential set
+
+== 5. End-to-end timing in one process (median of 100: request + wallet + response verification)
+  [ok]   roundtrip_sd_jwt_vc: median 1.838 ms, p95 1.982 ms
+  [ok]   roundtrip_mdoc: median 1.728 ms, p95 1.848 ms
+  (no network, no user, no secure element: real flows are dominated by QR scanning, consent and HTTP round trips)
+
+Lab finished in 0.407 s

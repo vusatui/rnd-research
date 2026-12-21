@@ -1,0 +1,54 @@
+{
+  "lab": "ex2_mdoc_cbor",
+  "credential_bytes": 2491,
+  "presentation_2_claims_bytes": 1801,
+  "presentation_all_claims_bytes": 2699,
+  "size_comparison": [
+    {
+      "subset": "2 claims (login)",
+      "sd_jwt_vc": 2929,
+      "mdoc_cbor": 1801,
+      "mdoc_b64url": 2402
+    },
+    {
+      "subset": "7 claims (KYC)",
+      "sd_jwt_vc": 3355,
+      "mdoc_cbor": 2305,
+      "mdoc_b64url": 3074
+    },
+    {
+      "subset": "all 11 claims",
+      "sd_jwt_vc": 3670,
+      "mdoc_cbor": 2699,
+      "mdoc_b64url": 3599
+    }
+  ],
+  "timing": {
+    "issue": {
+      "n": 200,
+      "median_ms": 0.1,
+      "p95_ms": 0.118
+    },
+    "present_2_claims": {
+      "n": 200,
+      "median_ms": 0.051,
+      "p95_ms": 0.052
+    },
+    "verify_2_claims": {
+      "n": 200,
+      "median_ms": 0.334,
+      "p95_ms": 0.361
+    },
+    "verify_all_claims": {
+      "n": 200,
+      "median_ms": 0.361,
+      "p95_ms": 0.382
+    }
+  },
+  "wall_time_s": 0.195,
+  "env": {
+    "python": "3.13.5",
+    "machine": "x86_64",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41"
+  }
+}

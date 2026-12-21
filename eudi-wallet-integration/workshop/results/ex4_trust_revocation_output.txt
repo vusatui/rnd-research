@@ -1,0 +1,40 @@
+
+== 1. Trusted lists: what each party trusts
+  [ok]   pid_providers: CN=Demo PID Provider Trust Anchor,O=Demo Member State,C=DE  sha256=6f812a0730493973...
+  [ok]   wrpac_providers: CN=Demo WRPAC Provider CA,O=Demo Access CA,C=DE  sha256=65f9a6a5c739ca80...
+  [ok]   registrars: CN=Demo National Registrar Root,O=Demo Registrar,C=DE  sha256=fad5c6937a5ec5e2...
+  [ok]   PID Provider DS certificate chains to: CN=Demo PID Provider Trust Anchor,O=Demo Member State,C=DE
+  [ok]   path validation time: median 0.084 ms
+
+== 2. Certificate-level failures
+  [rejected as expected] issuer not on the PID Provider list -> untrusted_issuer: chain does not end at a trust anchor on the trusted list
+  [rejected as expected] expired PID Provider certificate -> expired_certificate: CN=Demo PID Provider DS 00,O=Demo Member State,C=DE not valid at 2026-12-21T09:00:00+00:00
+  [rejected as expected] PID Provider certificate revoked on the trust anchor's CRL -> revoked_certificate: serial 12761523827408127860 is on the CRL of CN=Demo PID Provider Trust Anchor,O=Demo Member State,C=DE
+  -> a revoked or compromised issuer key takes down every credential it signed: that is what CRLs/trusted-list removal handle.
+
+== 3. Token Status List: spec test vectors (draft-ietf-oauth-status-list-22, section 4)
+  [ok]   bits=1 'eNrbuRgAAhcBXQ' -> bytes: b9a3  statuses 1001110111000101
+  [ok]   bits=2 'eNo76fITAAPfAgc' -> bytes: c944f9  statuses 1,2,0,3,0,1,0,1,1,2,3,3
+
+== 4. Revoke and suspend a credential, then verify again
+  [ok]   idx 4242 VALID: presentation accepted
+  [rejected as expected] idx 4242 SUSPENDED -> revoked_credential: status is SUSPENDED
+  [rejected as expected] idx 4242 INVALID (revoked) -> revoked_credential: status is INVALID
+  [ok]   caching: 50 more checks caused 0 extra fetches (ttl honoured)
+  -> the verifier downloads the whole list; the issuer never learns which index (which person) was checked.
+
+== 5. How big is a status list? (random revocations, seeded RNG, zlib level 9)
+  | credentials | revoked | raw bitstring | zlib | base64url lst | decode+lookup |
+  |---|---|---|---|---|---|
+  | 10,000 | 0.1 % | 1,250 B | 48 B | 64 chars | 0.012 ms |
+  | 10,000 | 1 % | 1,250 B | 186 B | 248 chars | 0.013 ms |
+  | 10,000 | 5 % | 1,250 B | 521 B | 695 chars | 0.018 ms |
+  | 100,000 | 0.1 % | 12,500 B | 265 B | 354 chars | 0.021 ms |
+  | 100,000 | 1 % | 12,500 B | 1,420 B | 1,894 chars | 0.042 ms |
+  | 100,000 | 5 % | 12,500 B | 4,632 B | 6,176 chars | 0.089 ms |
+  | 1,000,000 | 0.1 % | 125,000 B | 2,221 B | 2,962 chars | 0.171 ms |
+  | 1,000,000 | 1 % | 125,000 B | 13,950 B | 18,600 chars | 0.307 ms |
+  | 1,000,000 | 5 % | 125,000 B | 45,066 B | 60,088 chars | 0.775 ms |
+  -> index choice matters: the draft RECOMMENDS non-sequential or random indices and decoy entries so idx does not leak issuance order or list size.
+
+Lab finished in 0.869 s

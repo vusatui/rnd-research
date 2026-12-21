@@ -1,0 +1,8 @@
+........................................                                 [100%]
+============================= slowest 5 durations ==============================
+0.88s call     tests/test_ex4_trust_status.py::test_example_lab_runs
+0.39s call     tests/test_ex3_oid4vp.py::test_example_lab_runs
+0.24s call     tests/test_ex1_sd_jwt_vc.py::test_example_lab_runs
+0.22s call     tests/test_ex5_login_kyc.py::test_example_lab_runs
+0.19s call     tests/test_ex2_mdoc.py::test_example_lab_runs
+40 passed in 2.01s

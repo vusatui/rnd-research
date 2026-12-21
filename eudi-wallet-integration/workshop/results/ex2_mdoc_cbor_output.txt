@@ -1,0 +1,32 @@
+
+== 1. Issue the PID as mdoc (doctype eu.europa.ec.eudi.pid.1)
+  [ok]   IssuerSignedItems: 11 elements, each tag-24 wrapped with a 16-byte random salt
+  [ok]   MSO: version 1.0, SHA-256, 11 value digests, deviceKey EC2/P-256, validUntil 2027-03-21 09:00:00+00:00
+  [ok]   issuerAuth: COSE_Sign1, alg ES256 (-7), x5chain (label 33) = PID Provider certificate
+  [ok]   credential size (CBOR): 2491 bytes
+
+== 2. Present 2 elements with DeviceAuth bound to the OpenID4VP session transcript
+  [ok]   verifier sees: {'family_name': 'Mustermann', 'given_name': 'Erika'}
+  [ok]   DeviceResponse size: 1801 bytes (base64url in vp_token: 2402 chars)
+  [ok]   full KYC DeviceResponse size: 2699 bytes
+
+== 3. Same claims, two formats: size on the wire (bytes)
+  | subset | SD-JWT VC + KB | mdoc DeviceResponse (CBOR) | mdoc as base64url |
+  |---|---|---|---|
+  | 2 claims (login) | 2929 | 1801 | 2402 |
+  | 7 claims (KYC) | 3355 | 2305 | 3074 |
+  | all 11 claims | 3670 | 2699 | 3599 |
+
+== 4. Attacks the verifier must reject
+  [rejected as expected] element value changed after issuance -> bad_digest: element 'family_name' does not match the MSO (tampered?)
+  [rejected as expected] DeviceResponse replayed into another session -> bad_device_auth: DeviceAuth does not verify for this session transcript (wrong device key or replay)
+  [rejected as expected] DeviceAuth signed by another key (cloned credential) -> bad_device_auth: DeviceAuth does not verify for this session transcript (wrong device key or replay)
+  [rejected as expected] mdoc from an issuer not on the trusted list -> untrusted_issuer: chain does not end at a trust anchor on the trusted list
+
+== 5. Timing on this machine (median of 200)
+  [ok]   issue: median 0.1 ms, p95 0.118 ms
+  [ok]   present_2_claims: median 0.051 ms, p95 0.052 ms
+  [ok]   verify_2_claims: median 0.334 ms, p95 0.361 ms
+  [ok]   verify_all_claims: median 0.361 ms, p95 0.382 ms
+
+Lab finished in 0.195 s
