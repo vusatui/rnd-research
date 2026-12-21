@@ -29,7 +29,9 @@ Overview of the code: [`README.md`](README.md).
 > The committed results in [`results/`](results/) are the full run of 2026-12-21.
 > The structure is deterministic (fixed lab clock 2026-12-21T09:00Z, fixed demo keys), so every `[ok]` and
 > `[rejected as expected]` line and every reason code will match. **Byte counts can move by a few bytes** between runs because
-> ECDSA signatures and salts are random; **timings depend on your CPU**, so compare the ratios between steps, not the absolute ms.
+> ECDSA signatures and salts are random. For the same reason, **values derived from certificate bytes change on every run**:
+> the `x509_hash:` client_id in Lab 3, the trusted-list `sha256=` prefixes in Lab 4, and `issuer_cert_sha256` and
+> `presentation_sha256` in Lab 5. **Timings depend on your CPU**, so compare the ratios between steps, not the absolute ms.
 
 ## 1. Prerequisites
 
@@ -63,7 +65,7 @@ pip install -r requirements.txt          # a few seconds: cryptography, cbor2, p
 Nothing is installed globally. Check the versions:
 
 ```bash
-python -c "import cryptography, cbor2, pytest; print(cryptography.__version__, cbor2.__version__, pytest.__version__)"
+python -c "import importlib.metadata as m; print(m.version('cryptography'), m.version('cbor2'), m.version('pytest'))"
 ```
 ```
 51.0.1 6.3.0 9.2.0
@@ -321,8 +323,10 @@ list, so the issuer does not learn which person was checked; caching keeps that 
 
 **Try:**
 - Why does the list grow so much faster with the revocation *rate* than with the number of credentials?
-- Move the lab clock past the credential validity: `EUDI_LAB_NOW=2027-06-01T00:00:00+00:00 python ex1_sd_jwt_vc/sd_jwt_vc.py`.
-  What changes?
+- Move the lab clock: `EUDI_LAB_NOW=2027-06-01T00:00:00+00:00 python ex4_trust_revocation/trust_status.py`. The expired
+  issuer certificate is now reported `not valid at 2027-06-01T00:00:00+00:00`. Credentials issued in the same run stay valid,
+  because they are issued at the lab clock too; `tests/test_edge_cases.py::test_expired_credential` issues first and then moves
+  the clock, and expects `expired_credential`.
 - What is the privacy difference between a status list and asking the issuer online for each presentation (OCSP-style)?
 
 ## 7. Lab 5 - Login vs KYC (15 min)
@@ -474,6 +478,7 @@ wrote results/summary.json
 | `pip install` fails with a network or proxy error | set your proxy (`HTTPS_PROXY`) or use an internal package index; only three packages are needed |
 | `python: command not found` | the venv is not activated, or use `python3` |
 | Byte counts differ from this guide by a few bytes | expected: ECDSA signatures and salts are random; compare the structure and the reason codes |
+| `client_id`, `sha256=` prefixes or `*_sha256` hashes differ from this guide | expected: they are hashes of certificates or presentations whose ECDSA signatures are random |
 | Timings differ from this guide | expected: they depend on your CPU and load; compare ratios between steps |
 | A lab stops with a traceback instead of `[rejected as expected]` | you changed code in a "Try" step; restore it with `git checkout -- .` in the `workshop` folder |
 | `./run_all.sh: Permission denied` | run `bash run_all.sh` |
