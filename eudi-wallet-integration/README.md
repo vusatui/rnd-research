@@ -16,6 +16,7 @@ that builds and breaks a verifier with real cryptography.
 - [`talk-script.md`](talk-script.md) - ~34.5 min read-aloud talk script, aligned slide by slide with the deck, with 10 prepared Q&A answers
 - [`presentation/`](presentation/) - serious 27-slide Excalidraw deck, presenter view with speaker notes and synced audience view ([`presentation/present.html`](presentation/present.html)), PDF and exports
 - [`workshop-plan.md`](workshop-plan.md) + [`workshop/`](workshop/) - 5 labs (SD-JWT VC, mdoc, OpenID4VP verifier, trust and revocation, login vs KYC), 40 pytest tests, measured results in [`workshop/results/`](workshop/results/); no API keys, no LLM, no network
+- [`workshop/PARTICIPANTS.md`](workshop/PARTICIPANTS.md) - participant guide: prerequisites, setup, every lab step by step with expected output, timing, troubleshooting (verified from a clean clone on 2026-12-21)
 
 Quick start:
 
@@ -26,4 +27,4 @@ python -m pytest
 python ex3_oid4vp_verifier/verifier.py
 ```
 
-Status: In progress (stage 2 of 3, 2026-12-21). Research, comparison, talk outline, workshop, talk script and slide deck are done; the participant guide comes next.
+Status: Done (2026-12-21). Research, comparison, talk outline and script, 27-slide deck with presenter view, tested workshop and participant guide verified from a clean clone.
