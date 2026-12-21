@@ -13,6 +13,8 @@ that builds and breaks a verifier with real cryptography.
 - [`research.md`](research.md) - sources with ✅/🟡/🟠/🔮/❌/🧪 markers ([Verified], [Vendor claim], [Secondary source], [Forecast], [Unverified], [Measured]): legal timeline, rollout status, architecture and roles, OpenID4VP/DCQL/HAIP, SD-JWT VC vs mdoc, holder binding, revocation, browser support, unlinkability, login vs KYC, RP onboarding, pitfalls, our measurements, open items
 - [`comparison.md`](comparison.md) - build vs broker vs buy; managed offers as claimed; SD-JWT VC vs mdoc with our numbers; open-source verifier stacks and SDKs; decision matrix
 - [`talk-outline.md`](talk-outline.md) - ~35 min talk, 10 segments with timing, demo hooks and Q&A themes
+- [`talk-script.md`](talk-script.md) - ~34.5 min read-aloud talk script, aligned slide by slide with the deck, with 10 prepared Q&A answers
+- [`presentation/`](presentation/) - serious 27-slide Excalidraw deck, presenter view with speaker notes and synced audience view ([`presentation/present.html`](presentation/present.html)), PDF and exports
 - [`workshop-plan.md`](workshop-plan.md) + [`workshop/`](workshop/) - 5 labs (SD-JWT VC, mdoc, OpenID4VP verifier, trust and revocation, login vs KYC), 40 pytest tests, measured results in [`workshop/results/`](workshop/results/); no API keys, no LLM, no network
 
 Quick start:
@@ -24,5 +26,4 @@ python -m pytest
 python ex3_oid4vp_verifier/verifier.py
 ```
 
-Status: In progress (stage 1 of 3, 2026-12-21). Research, comparison, talk outline, workshop plan and tested workshop are done; talk script,
-slide deck and participant guide come next.
+Status: In progress (stage 2 of 3, 2026-12-21). Research, comparison, talk outline, workshop, talk script and slide deck are done; the participant guide comes next.
